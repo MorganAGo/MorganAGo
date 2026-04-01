@@ -1,1 +1,512 @@
-
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Morgan Go — Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Libre+Baskerville:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+ 
+    :root {
+      --dark-green:  #384D48;
+      --teal:        #549F93;
+      --teal-light:  #6ab8ab;
+      --cream:       #FCF5C7;
+      --cream-dark:  #f0e8a8;
+      --terracotta:  #D36135;
+      --terra-dark:  #b8522a;
+      --maroon:      #2D080A;
+      --serif: 'Playfair Display', Georgia, serif;
+      --body-serif: 'Libre Baskerville', Georgia, serif;
+      --sans: 'DM Sans', system-ui, sans-serif;
+    }
+ 
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--sans);
+      background: var(--cream);
+      color: var(--maroon);
+      -webkit-font-smoothing: antialiased;
+    }
+ 
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; justify-content: flex-end; align-items: center;
+      padding: 1.1rem 4vw;
+    }
+    .nav-links { display: flex; gap: 0.75rem; list-style: none; }
+    .nav-links a {
+      display: inline-block;
+      padding: 0.5rem 1.4rem;
+      border-radius: 100px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      font-family: var(--sans);
+      color: var(--cream);
+      background: var(--terracotta);
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+    .nav-links a:hover { background: var(--terra-dark); }
+ 
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      background: var(--cream);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding: 7rem 6vw 4rem;
+      gap: 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .lanterns {
+      position: absolute;
+      top: 0; left: 0;
+      width: 58%;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .hero-photo-wrap {
+      position: relative; z-index: 2;
+      display: flex; justify-content: center;
+    }
+    .hero-photo-wrap img {
+      width: 100%; max-width: 360px;
+      border-radius: 12px; display: block; object-fit: cover;
+    }
+    .photo-placeholder {
+      width: 100%; max-width: 360px; aspect-ratio: 3/4;
+      background: var(--dark-green); border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      flex-direction: column; gap: 0.5rem;
+      font-family: var(--sans); font-size: 0.9rem;
+      color: rgba(252,245,199,0.5); text-align: center; padding: 2rem;
+    }
+    .hero-text { position: relative; z-index: 2; }
+    .hero-text h1 {
+      font-family: var(--serif); font-size: clamp(2.6rem, 5vw, 4rem);
+      font-weight: 800; color: var(--maroon); margin-bottom: 1.25rem; line-height: 1.1;
+    }
+    .hero-text p {
+      font-family: var(--body-serif); font-size: 0.92rem;
+      line-height: 1.85; color: var(--maroon); margin-bottom: 1rem; max-width: 440px;
+    }
+ 
+    /* ABOUT */
+    .about {
+      background: var(--dark-green); padding: 5rem 6vw;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;
+    }
+    .about-left h2 {
+      font-family: var(--serif); font-size: clamp(1.8rem, 3vw, 2.6rem);
+      color: var(--cream); margin-bottom: 1rem;
+    }
+    .about-left p {
+      font-family: var(--body-serif); font-size: 0.88rem;
+      color: rgba(252,245,199,0.8); line-height: 1.85; margin-bottom: 0.85rem;
+    }
+    .skill-bubbles { display: flex; flex-direction: column; gap: 1rem; align-items: flex-start; }
+    .skill-bubbles .bubble:nth-child(even) { align-self: flex-end; }
+    .bubble {
+      background: var(--terracotta); color: var(--cream);
+      font-family: var(--sans); font-size: 0.9rem; font-weight: 500;
+      padding: 0.85rem 2.4rem; border-radius: 100px;
+      transition: background 0.2s;
+    }
+    .bubble:hover { background: var(--terra-dark); }
+ 
+    /* PROJECTS */
+    .projects { background: var(--cream); padding: 5rem 6vw; }
+    .projects h2 {
+      font-family: var(--serif); font-size: clamp(2rem, 4vw, 3rem);
+      color: var(--maroon); margin-bottom: 2.5rem;
+    }
+    .projects-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.25rem;
+    }
+    .project-card {
+      background: var(--terracotta); border-radius: 28px;
+      padding: 1.75rem 1.5rem; display: flex; flex-direction: column;
+      text-decoration: none; color: inherit; transition: transform 0.2s, background 0.2s;
+    }
+    .project-card:hover { transform: translateY(-4px); background: var(--terra-dark); }
+    .project-meta {
+      font-family: var(--sans); font-size: 0.73rem; font-weight: 500;
+      letter-spacing: 0.05em; color: rgba(252,245,199,0.65); margin-bottom: 0.5rem;
+    }
+    .project-card h3 {
+      font-family: var(--serif); font-size: 1.35rem;
+      color: var(--cream); margin-bottom: 0.75rem; line-height: 1.2;
+    }
+    .project-card p {
+      font-family: var(--sans); font-size: 0.84rem;
+      color: rgba(252,245,199,0.85); line-height: 1.7; flex: 1; margin-bottom: 1.25rem;
+    }
+    .project-stack { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .stack-chip {
+      font-size: 0.7rem; padding: 0.2rem 0.65rem;
+      background: rgba(255,255,255,0.18); border-radius: 100px; color: var(--cream);
+    }
+ 
+    /* EXPERIENCE */
+    .experience { background: var(--dark-green); padding: 5rem 6vw; }
+    .exp-header {
+      display: flex; justify-content: space-between; align-items: flex-end;
+      margin-bottom: 3rem; flex-wrap: wrap; gap: 1rem;
+    }
+    .exp-label {
+      font-family: var(--sans); font-size: 0.75rem;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--teal-light); margin-bottom: 0.4rem;
+    }
+    .exp-header h2 {
+      font-family: var(--serif); font-size: clamp(1.8rem, 3vw, 2.6rem); color: var(--cream);
+    }
+    .exp-filter { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+    .filter-btn {
+      padding: 0.45rem 1.2rem; border-radius: 100px;
+      font-size: 0.8rem; font-weight: 500; font-family: var(--sans);
+      cursor: pointer; border: none;
+      background: var(--teal); color: var(--cream);
+      transition: background 0.2s;
+    }
+    .filter-btn:hover, .filter-btn.active { background: var(--teal-light); }
+    .exp-list { display: flex; flex-direction: column; }
+    .exp-item {
+      border-top: 1px solid rgba(84,159,147,0.3); padding: 1.75rem 0;
+    }
+    .exp-item:last-child { border-bottom: 1px solid rgba(84,159,147,0.3); }
+    .exp-meta-row {
+      font-family: var(--sans); font-size: 0.77rem;
+      color: var(--teal-light); margin-bottom: 0.3rem;
+    }
+    .exp-item h3 {
+      font-family: var(--serif); font-size: 1.2rem; color: var(--cream); margin-bottom: 0.2rem;
+    }
+    .exp-company {
+      font-family: var(--sans); font-size: 0.85rem;
+      color: var(--teal-light); margin-bottom: 0.6rem;
+    }
+    .exp-item p {
+      font-family: var(--sans); font-size: 0.87rem;
+      color: rgba(252,245,199,0.68); line-height: 1.7; max-width: 680px;
+    }
+ 
+    /* CONTACT */
+    .contact { background: var(--cream); padding: 6rem 6vw; text-align: center; }
+    .contact h2 {
+      font-family: var(--serif); font-size: clamp(2rem, 4vw, 3.2rem);
+      color: var(--maroon); margin-bottom: 1rem;
+    }
+    .contact p {
+      font-family: var(--body-serif); font-size: 0.95rem;
+      color: var(--dark-green); margin-bottom: 2.5rem; line-height: 1.8;
+    }
+    .contact-links { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; }
+    .contact-btn {
+      display: inline-block; padding: 0.7rem 2rem; border-radius: 100px;
+      font-family: var(--sans); font-size: 0.9rem; font-weight: 500;
+      text-decoration: none; background: var(--teal); color: var(--cream);
+      transition: background 0.2s;
+    }
+    .contact-btn:hover { background: var(--dark-green); }
+ 
+    /* FOOTER */
+    footer {
+      background: var(--maroon); color: rgba(252,245,199,0.45);
+      text-align: center; padding: 1.5rem;
+      font-family: var(--sans); font-size: 0.8rem;
+    }
+ 
+    /* MOBILE */
+    @media (max-width: 768px) {
+      .hero { grid-template-columns: 1fr; padding-top: 5rem; text-align: center; }
+      .hero-photo-wrap { order: -1; }
+      .hero-text p { margin-left: auto; margin-right: auto; }
+      .about { grid-template-columns: 1fr; gap: 2.5rem; }
+      .skill-bubbles { align-items: center; }
+      .skill-bubbles .bubble:nth-child(even) { align-self: center; }
+      .exp-header { flex-direction: column; align-items: flex-start; }
+      nav { justify-content: center; padding: 0.75rem 1rem; }
+      .nav-links a { padding: 0.4rem 1rem; font-size: 0.8rem; }
+      .lanterns { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+ 
+<!-- NAV -->
+<nav>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+ 
+<!-- HERO -->
+<section class="hero">
+ 
+  <!-- Decorative lanterns -->
+  <svg class="lanterns" viewBox="0 0 620 320" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <path d="M20,20 Q180,55 580,15" stroke="#D36135" stroke-width="1.8" fill="none"/>
+    <line x1="100" y1="0"  x2="102" y2="22" stroke="#D36135" stroke-width="1.2"/>
+    <line x1="210" y1="0"  x2="208" y2="18" stroke="#D36135" stroke-width="1.2"/>
+    <line x1="330" y1="0"  x2="334" y2="16" stroke="#D36135" stroke-width="1.2"/>
+    <line x1="460" y1="0"  x2="458" y2="16" stroke="#D36135" stroke-width="1.2"/>
+    <!-- Lantern A -->
+    <g transform="translate(72,22)">
+      <rect x="10" y="0" width="40" height="6" rx="3" fill="#b8522a"/>
+      <ellipse cx="30" cy="42" rx="30" ry="42" fill="#D36135"/>
+      <line x1="0"  y1="28" x2="60" y2="28" stroke="rgba(45,8,10,0.18)" stroke-width="1"/>
+      <line x1="1"  y1="42" x2="59" y2="42" stroke="rgba(45,8,10,0.18)" stroke-width="1"/>
+      <line x1="3"  y1="56" x2="57" y2="56" stroke="rgba(45,8,10,0.18)" stroke-width="1"/>
+      <rect x="10" y="78" width="40" height="6" rx="3" fill="#b8522a"/>
+      <line x1="30" y1="84" x2="30" y2="100" stroke="#b8522a" stroke-width="1.2"/>
+      <line x1="23" y1="100" x2="21" y2="118" stroke="#D36135" stroke-width="1"/>
+      <line x1="30" y1="100" x2="30" y2="120" stroke="#D36135" stroke-width="1"/>
+      <line x1="37" y1="100" x2="39" y2="118" stroke="#D36135" stroke-width="1"/>
+    </g>
+    <!-- Lantern B -->
+    <g transform="translate(185,18)">
+      <rect x="8" y="0" width="32" height="5" rx="2.5" fill="#9e4430"/>
+      <ellipse cx="24" cy="33" rx="24" ry="33" fill="#c0563e"/>
+      <line x1="0"  y1="22" x2="48" y2="22" stroke="rgba(45,8,10,0.15)" stroke-width="1"/>
+      <line x1="0"  y1="33" x2="48" y2="33" stroke="rgba(45,8,10,0.15)" stroke-width="1"/>
+      <line x1="0"  y1="44" x2="48" y2="44" stroke="rgba(45,8,10,0.15)" stroke-width="1"/>
+      <rect x="8" y="61" width="32" height="5" rx="2.5" fill="#9e4430"/>
+      <line x1="24" y1="66" x2="24" y2="80" stroke="#9e4430" stroke-width="1"/>
+      <line x1="18" y1="80" x2="16" y2="95" stroke="#c0563e" stroke-width="0.9"/>
+      <line x1="24" y1="80" x2="24" y2="97" stroke="#c0563e" stroke-width="0.9"/>
+      <line x1="30" y1="80" x2="32" y2="95" stroke="#c0563e" stroke-width="0.9"/>
+    </g>
+    <!-- Lantern C -->
+    <g transform="translate(310,16)">
+      <rect x="7" y="0" width="28" height="5" rx="2.5" fill="#b8522a"/>
+      <ellipse cx="21" cy="28" rx="21" ry="28" fill="#D36135"/>
+      <line x1="0"  y1="18" x2="42" y2="18" stroke="rgba(45,8,10,0.15)" stroke-width="1"/>
+      <line x1="0"  y1="28" x2="42" y2="28" stroke="rgba(45,8,10,0.15)" stroke-width="1"/>
+      <line x1="0"  y1="38" x2="42" y2="38" stroke="rgba(45,8,10,0.15)" stroke-width="1"/>
+      <rect x="7" y="51" width="28" height="5" rx="2.5" fill="#b8522a"/>
+      <line x1="21" y1="56" x2="21" y2="68" stroke="#b8522a" stroke-width="1"/>
+      <line x1="16" y1="68" x2="14" y2="82" stroke="#D36135" stroke-width="0.9"/>
+      <line x1="21" y1="68" x2="21" y2="84" stroke="#D36135" stroke-width="0.9"/>
+      <line x1="26" y1="68" x2="28" y2="82" stroke="#D36135" stroke-width="0.9"/>
+    </g>
+    <!-- Lantern D (small) -->
+    <g transform="translate(438,16)">
+      <rect x="6" y="0" width="22" height="4" rx="2" fill="#9e4430"/>
+      <ellipse cx="17" cy="22" rx="17" ry="22" fill="#c0563e"/>
+      <line x1="0"  y1="15" x2="34" y2="15" stroke="rgba(45,8,10,0.12)" stroke-width="0.8"/>
+      <line x1="0"  y1="22" x2="34" y2="22" stroke="rgba(45,8,10,0.12)" stroke-width="0.8"/>
+      <line x1="0"  y1="29" x2="34" y2="29" stroke="rgba(45,8,10,0.12)" stroke-width="0.8"/>
+      <rect x="6" y="40" width="22" height="4" rx="2" fill="#9e4430"/>
+      <line x1="17" y1="44" x2="17" y2="55" stroke="#9e4430" stroke-width="1"/>
+      <line x1="13" y1="55" x2="12" y2="66" stroke="#c0563e" stroke-width="0.8"/>
+      <line x1="17" y1="55" x2="17" y2="68" stroke="#c0563e" stroke-width="0.8"/>
+      <line x1="21" y1="55" x2="22" y2="66" stroke="#c0563e" stroke-width="0.8"/>
+    </g>
+  </svg>
+ 
+  <div class="hero-photo-wrap">
+    <!--
+      To add your photo, save it as assets/morgan.jpg in your repo
+      and replace the div below with:
+      <img src="assets/morgan.jpg" alt="Morgan Go" />
+    -->
+    <div class="photo-placeholder">
+      <span>📷</span>
+      <span>Add your photo here</span>
+      <small>assets/morgan.jpg</small>
+    </div>
+  </div>
+ 
+  <div class="hero-text">
+    <h1>Morgan Go</h1>
+    <p>I'm interested in the space where computer science and psychology overlap, especially when technology is used creatively and thoughtfully. I care about good design, love presenting products, and I'm looking forward to joining a creative, forward-thinking group to make products with. Welcome! :)</p>
+    <p>Currently working at Amoriem Labs as a Software Engineer and at Yale Beinecke Library as a Social Media Intern.</p>
+  </div>
+</section>
+ 
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-left">
+    <h2>About Me</h2>
+    <p>I'm studying Computer Science (B.S) and Psychology (B.A) at Yale University, Class of 2028. I'm drawn to problems that live at the intersection of technical systems and human behavior.</p>
+    <p>Beyond coursework, I'm involved in the Yale AI Policy Initiative and play double bass in the Davenport Pops Orchestra. I also explore fashion, photography, and video editing as creative outlets.</p>
+  </div>
+  <div class="skill-bubbles">
+    <div class="bubble">Programming</div>
+    <div class="bubble">Design Frameworks</div>
+    <div class="bubble">Design and Media</div>
+    <div class="bubble">Technical Skills</div>
+    <div class="bubble">AI &amp; Ethics</div>
+  </div>
+</section>
+ 
+<!-- PROJECTS -->
+<section class="projects" id="projects">
+  <h2>Work and Projects</h2>
+  <div class="projects-grid">
+ 
+    <a class="project-card" href="#">
+      <div class="project-meta">Systems Programming · CPSC 323</div>
+      <h3>Unix Shell in C</h3>
+      <p>A fully-featured shell implementing piped commands, subshells, builtins, and a parsed command tree — built from scratch in C.</p>
+      <div class="project-stack">
+        <span class="stack-chip">C</span>
+        <span class="stack-chip">Unix/Linux</span>
+        <span class="stack-chip">Processes</span>
+      </div>
+    </a>
+ 
+    <a class="project-card" href="#">
+      <div class="project-meta">Game Development · OOP</div>
+      <h3>Santorini Board Game</h3>
+      <p>JavaFX implementation using six design patterns — Strategy, Command, Memento, Factory, Iterator, Abstract Factory — packaged as a cross-platform JAR.</p>
+      <div class="project-stack">
+        <span class="stack-chip">Java</span>
+        <span class="stack-chip">JavaFX</span>
+        <span class="stack-chip">Design Patterns</span>
+      </div>
+    </a>
+ 
+    <a class="project-card" href="#">
+      <div class="project-meta">AI Ethics · Research</div>
+      <h3>GBDM &amp; User Autonomy</h3>
+      <p>Academic paper applying Slade's Goal-Based Decision Making framework to argue that current AI systems contain structural gaps undermining user autonomy.</p>
+      <div class="project-stack">
+        <span class="stack-chip">AI Ethics</span>
+        <span class="stack-chip">Policy</span>
+        <span class="stack-chip">Research</span>
+      </div>
+    </a>
+ 
+    <a class="project-card" href="#">
+      <div class="project-meta">Web Design · TuneFoolery</div>
+      <h3>TuneFoolery Website</h3>
+      <p>Designed and developed the web presence for TuneFoolery Music, applying user-centered design principles to create an engaging platform experience.</p>
+      <div class="project-stack">
+        <span class="stack-chip">HTML/CSS</span>
+        <span class="stack-chip">UX Design</span>
+        <span class="stack-chip">Web Dev</span>
+      </div>
+    </a>
+ 
+    <a class="project-card" href="#">
+      <div class="project-meta">Full Stack · Amoriem Labs</div>
+      <h3>Game Studio Platform</h3>
+      <p>Ongoing software engineering work contributing to web infrastructure and tooling for an indie game studio.</p>
+      <div class="project-stack">
+        <span class="stack-chip">JavaScript</span>
+        <span class="stack-chip">Web Dev</span>
+        <span class="stack-chip">Game Dev</span>
+      </div>
+    </a>
+ 
+    <a class="project-card" href="#">
+      <div class="project-meta">Python · Data</div>
+      <h3>Stock Recommendation Tool</h3>
+      <p>Fetches live market data and benchmarks individual stocks against 10-year S&P 500 performance using yahooquery and yfinance.</p>
+      <div class="project-stack">
+        <span class="stack-chip">Python</span>
+        <span class="stack-chip">yfinance</span>
+        <span class="stack-chip">Data Analysis</span>
+      </div>
+    </a>
+ 
+  </div>
+</section>
+ 
+<!-- EXPERIENCE -->
+<section class="experience" id="experience">
+  <div class="exp-header">
+    <div>
+      <div class="exp-label">Experience</div>
+      <h2>Where I've Worked</h2>
+    </div>
+    <div class="exp-filter">
+      <button class="filter-btn active" onclick="filterExp('all',this)">All</button>
+      <button class="filter-btn" onclick="filterExp('work',this)">Paid / Work</button>
+      <button class="filter-btn" onclick="filterExp('leadership',this)">Leadership</button>
+    </div>
+  </div>
+  <div class="exp-list">
+    <div class="exp-item" data-type="work">
+      <div class="exp-meta-row">2024 – Present · New Haven, CT</div>
+      <h3>Software Engineer</h3>
+      <div class="exp-company">Amoriem Labs</div>
+      <p>Building web infrastructure and tooling for an indie game studio, contributing across the full stack to support game development workflows and player-facing platforms.</p>
+    </div>
+    <div class="exp-item" data-type="work">
+      <div class="exp-meta-row">2024 – Present · New Haven, CT</div>
+      <h3>Social Media Intern</h3>
+      <div class="exp-company">Yale Beinecke Rare Book &amp; Manuscript Library</div>
+      <p>Managing social media strategy and content creation for one of the world's largest repositories of rare books and manuscripts.</p>
+    </div>
+    <div class="exp-item" data-type="work">
+      <div class="exp-meta-row">2023 · Remote</div>
+      <h3>Software Engineering Intern</h3>
+      <div class="exp-company">Beats by Dre</div>
+      <p>Contributed to software tooling and development projects within the engineering team.</p>
+    </div>
+    <div class="exp-item" data-type="work">
+      <div class="exp-meta-row">2023 · Remote</div>
+      <h3>Engineering Intern</h3>
+      <div class="exp-company">ElevatEd School</div>
+      <p>Developed a payment form and improved the platform's frontend UX, applying user-centered design principles to improve student and parent onboarding.</p>
+    </div>
+    <div class="exp-item" data-type="work">
+      <div class="exp-meta-row">2022 – 2023 · Remote</div>
+      <h3>Web Design &amp; Development</h3>
+      <div class="exp-company">Tunefoolery Music</div>
+      <p>Designed and built the website for a music platform, handling both visual design and technical implementation.</p>
+    </div>
+    <div class="exp-item" data-type="leadership">
+      <div class="exp-meta-row">2023 – Present · Yale University</div>
+      <h3>Member</h3>
+      <div class="exp-company">Yale AI Policy Initiative</div>
+      <p>Researching how emerging AI systems affect user autonomy and contributing to policy discussions around AI ethics.</p>
+    </div>
+    <div class="exp-item" data-type="leadership">
+      <div class="exp-meta-row">2023 – Present · Yale University</div>
+      <h3>Double Bass</h3>
+      <div class="exp-company">Davenport Pops Orchestra</div>
+      <p>Performing double bass in Yale's Davenport College orchestra, contributing to event planning and concert coordination.</p>
+    </div>
+  </div>
+</section>
+ 
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <h2>Like what you see? Contact Me!</h2>
+  <p>I'm always open to internship opportunities, interesting projects,<br/>and conversations about technology, design, or anything in between.</p>
+  <div class="contact-links">
+    <a href="mailto:your@email.com" class="contact-btn">Email</a>
+    <a href="https://linkedin.com/in/yourprofile" class="contact-btn" target="_blank">LinkedIn</a>
+    <a href="https://instagram.com/yourhandle" class="contact-btn" target="_blank">Instagram</a>
+    <a href="https://github.com/yourusername" class="contact-btn" target="_blank">GitHub</a>
+  </div>
+</section>
+ 
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 Morgan Go · Yale University · New Haven, CT</p>
+</footer>
+ 
+<script>
+  function filterExp(type, btn) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.exp-item').forEach(item => {
+      item.style.display = (type === 'all' || item.dataset.type === type) ? '' : 'none';
+    });
+  }
+</script>
+</body>
+</html>
