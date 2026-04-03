@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Project Name — Morgan Go</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Libre+Baskerville:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+ 
+    :root {
+      --dark-green:  #384D48;
+      --teal:        #549F93;
+      --teal-light:  #6ab8ab;
+      --cream:       #FCF5C7;
+      --terracotta:  #D36135;
+      --terra-dark:  #b8522a;
+      --maroon:      #2D080A;
+      --serif: 'Playfair Display', Georgia, serif;
+      --body-serif: 'Libre Baskerville', Georgia, serif;
+      --sans: 'DM Sans', system-ui, sans-serif;
+    }
+ 
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--sans);
+      background: var(--cream);
+      color: var(--maroon);
+      -webkit-font-smoothing: antialiased;
+    }
+ 
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.1rem 6vw;
+      background: rgba(252,245,199,0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(45,8,10,0.08);
+    }
+    .nav-logo {
+      font-family: var(--serif);
+      font-size: 1.1rem;
+      color: var(--maroon);
+      text-decoration: none;
+    }
+    .nav-links { display: flex; gap: 0.75rem; list-style: none; }
+    .nav-links a {
+      display: inline-block; padding: 0.5rem 1.4rem; border-radius: 100px;
+      font-size: 0.88rem; font-weight: 500; font-family: var(--sans);
+      color: var(--cream); background: var(--terracotta);
+      text-decoration: none; transition: background 0.2s;
+    }
+    .nav-links a:hover { background: var(--terra-dark); }
+ 
+    /* HERO BANNER */
+    .project-hero {
+      background: var(--dark-green);
+      padding: 9rem 6vw 5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .project-hero::after {
+      content: '';
+      position: absolute;
+      bottom: -2px; left: 0; right: 0;
+      height: 60px;
+      background: var(--cream);
+      clip-path: ellipse(55% 100% at 50% 100%);
+    }
+    .back-link {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      font-family: var(--sans); font-size: 0.82rem; font-weight: 500;
+      color: var(--teal-light); text-decoration: none;
+      margin-bottom: 2rem;
+      transition: color 0.2s;
+    }
+    .back-link:hover { color: var(--cream); }
+    .back-link::before { content: '←'; font-size: 1rem; }
+ 
+    .project-type-label {
+      font-family: var(--sans); font-size: 0.75rem; font-weight: 500;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--teal-light); margin-bottom: 0.75rem;
+    }
+    .project-hero h1 {
+      font-family: var(--serif); font-size: clamp(2.4rem, 5vw, 4rem);
+      font-weight: 800; color: var(--cream); line-height: 1.1;
+      max-width: 760px; margin-bottom: 1.5rem;
+    }
+    .project-hero .tagline {
+      font-family: var(--body-serif); font-size: 1rem;
+      color: rgba(252,245,199,0.75); line-height: 1.8;
+      max-width: 600px; margin-bottom: 2.5rem;
+    }
+    .meta-chips { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+    .meta-chip {
+      font-family: var(--sans); font-size: 0.78rem; font-weight: 500;
+      padding: 0.35rem 1rem; border-radius: 100px;
+      background: rgba(84,159,147,0.25);
+      color: var(--teal-light);
+      border: 1px solid rgba(84,159,147,0.35);
+    }
+    .meta-chip.highlight {
+      background: var(--terracotta); color: var(--cream); border-color: transparent;
+    }
+ 
+    /* MAIN CONTENT */
+    .project-body {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 5rem 6vw;
+    }
+ 
+    /* PROJECT IMAGE */
+    .project-image {
+      width: 100%; border-radius: 16px;
+      overflow: hidden; margin-bottom: 4rem;
+      border: 1px solid rgba(45,8,10,0.08);
+    }
+    .project-image img {
+      width: 100%; display: block; object-fit: cover;
+    }
+    /* Placeholder if no image yet */
+    .project-image .img-placeholder {
+      width: 100%; aspect-ratio: 16/9;
+      background: var(--dark-green);
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--sans); font-size: 0.88rem;
+      color: rgba(252,245,199,0.35); flex-direction: column; gap: 0.5rem;
+    }
+ 
+    /* STATS ROW */
+    .stats-row {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 1rem; margin-bottom: 4rem;
+    }
+    .stat-card {
+      background: var(--dark-green); border-radius: 16px;
+      padding: 1.5rem 1.25rem;
+    }
+    .stat-card .stat-label {
+      font-family: var(--sans); font-size: 0.72rem; font-weight: 500;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--teal-light); margin-bottom: 0.4rem;
+    }
+    .stat-card .stat-value {
+      font-family: var(--serif); font-size: 1.2rem;
+      color: var(--cream); line-height: 1.3;
+    }
+ 
+    /* SECTIONS */
+    .content-section { margin-bottom: 3.5rem; }
+    .content-section h2 {
+      font-family: var(--serif); font-size: 1.7rem;
+      color: var(--maroon); margin-bottom: 1rem;
+    }
+    .content-section p {
+      font-family: var(--body-serif); font-size: 0.95rem;
+      color: var(--maroon); line-height: 1.9;
+      margin-bottom: 1rem;
+    }
+    .content-section p:last-child { margin-bottom: 0; }
+ 
+    /* BULLET LIST */
+    .content-list {
+      list-style: none; display: flex; flex-direction: column; gap: 0.65rem;
+      margin-top: 0.5rem;
+    }
+    .content-list li {
+      font-family: var(--sans); font-size: 0.92rem;
+      color: var(--maroon); line-height: 1.7;
+      padding-left: 1.4rem; position: relative;
+    }
+    .content-list li::before {
+      content: ''; position: absolute; left: 0; top: 0.6em;
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--terracotta);
+    }
+ 
+    /* DIVIDER */
+    .divider {
+      border: none; border-top: 1px solid rgba(45,8,10,0.12);
+      margin: 3.5rem 0;
+    }
+ 
+    /* TECH STACK GRID */
+    .tech-grid { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.75rem; }
+    .tech-tag {
+      font-family: var(--sans); font-size: 0.82rem; font-weight: 500;
+      padding: 0.4rem 1rem; border-radius: 100px;
+      background: rgba(211,97,53,0.12);
+      color: var(--terracotta);
+      border: 1px solid rgba(211,97,53,0.25);
+    }
+ 
+    /* CALLOUT / HIGHLIGHT BOX */
+    .callout {
+      background: var(--dark-green); border-radius: 16px;
+      padding: 1.75rem 2rem; margin: 2rem 0;
+    }
+    .callout p {
+      font-family: var(--body-serif); font-size: 1rem;
+      color: rgba(252,245,199,0.88); line-height: 1.85;
+      font-style: italic; margin: 0;
+    }
+ 
+    /* NEXT / PREV NAVIGATION */
+    .project-nav {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 1rem; margin-top: 5rem;
+    }
+    .project-nav a {
+      background: var(--dark-green); border-radius: 16px;
+      padding: 1.5rem; text-decoration: none;
+      transition: background 0.2s;
+      display: flex; flex-direction: column; gap: 0.3rem;
+    }
+    .project-nav a:hover { background: #2e403b; }
+    .project-nav a.next { text-align: right; }
+    .project-nav .nav-dir {
+      font-family: var(--sans); font-size: 0.72rem; font-weight: 500;
+      letter-spacing: 0.1em; text-transform: uppercase; color: var(--teal-light);
+    }
+    .project-nav .nav-title {
+      font-family: var(--serif); font-size: 1.05rem; color: var(--cream);
+    }
+ 
+    /* FOOTER */
+    footer {
+      background: var(--maroon); color: rgba(252,245,199,0.45);
+      text-align: center; padding: 1.5rem;
+      font-family: var(--sans); font-size: 0.8rem;
+    }
+ 
+    /* MOBILE */
+    @media (max-width: 640px) {
+      .project-hero { padding: 7rem 6vw 4rem; }
+      .project-body { padding: 3rem 6vw; }
+      .project-nav { grid-template-columns: 1fr; }
+      .project-nav a.next { text-align: left; }
+      nav { padding: 0.9rem 1rem; }
+      .nav-links a { padding: 0.4rem 1rem; font-size: 0.8rem; }
+    }
+  </style>
+</head>
+<body>
+ 
+<!-- NAV -->
+<nav>
+  <a href="../index.html" class="nav-logo">Morgan Go</a>
+  <ul class="nav-links">
+    <li><a href="../index.html#projects">Projects</a></li>
+    <li><a href="../index.html#contact">Contact</a></li>
+  </ul>
+</nav>
+ 
+<!-- HERO -->
+<section class="project-hero">
+  <a href="../index.html#projects" class="back-link">Back to projects</a>
+  <div class="project-type-label">Category · Context</div><!-- e.g. "Systems Programming · CPSC 323" -->
+  <h1>Project Title Goes Here</h1>
+  <p class="tagline">A one or two sentence description of what this project is and why it matters. Keep it punchy — this is what people read first.</p>
+  <div class="meta-chips">
+    <span class="meta-chip highlight">Status: Complete</span><!-- or "In Progress" -->
+    <span class="meta-chip">Year: 2024</span>
+    <span class="meta-chip">Role: Solo / Team</span>
+    <span class="meta-chip">Course / Company Name</span>
+  </div>
+</section>
+ 
+<!-- BODY -->
+<div class="project-body">
+ 
+  <!-- PROJECT IMAGE -->
+  <div class="project-image">
+    <!--
+      Replace the placeholder below with your actual screenshot:
+      <img src="../assets/images/project-name.png" alt="Project screenshot" />
+    -->
+    <div class="img-placeholder">
+      <span>🖼</span>
+      <span>Add a screenshot or demo image</span>
+      <small>assets/images/project-name.png</small>
+    </div>
+  </div>
+ 
+  <!-- STATS ROW -->
+  <div class="stats-row">
+    <div class="stat-card">
+      <div class="stat-label">Timeline</div>
+      <div class="stat-value">8 weeks</div><!-- edit this -->
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Role</div>
+      <div class="stat-value">Solo Developer</div><!-- edit this -->
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Stack</div>
+      <div class="stat-value">C, Linux</div><!-- edit this -->
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Status</div>
+      <div class="stat-value">Complete</div><!-- edit this -->
+    </div>
+  </div>
+ 
+  <!-- OVERVIEW -->
+  <div class="content-section">
+    <h2>Overview</h2>
+    <p>Write 2–3 paragraphs here describing the project at a high level. What is it? What problem does it solve? Who is it for? This is your chance to give context before diving into the technical details.</p>
+    <p>You can add a second paragraph here if needed. Talk about the scope, constraints, or what made this project interesting or challenging.</p>
+  </div>
+ 
+  <hr class="divider" />
+ 
+  <!-- CALLOUT / KEY INSIGHT -->
+  <div class="callout">
+    <p>"Write a key quote, insight, or takeaway from this project here. This could be something you learned, a design decision that mattered, or a challenge you're proud of solving."</p>
+  </div>
+ 
+  <!-- PROBLEM & APPROACH -->
+  <div class="content-section">
+    <h2>The Problem</h2>
+    <p>Describe the specific problem or challenge this project addresses. What was hard about it? What constraints did you have to work within?</p>
+  </div>
+ 
+  <div class="content-section">
+    <h2>My Approach</h2>
+    <p>Walk through how you tackled it. What decisions did you make and why? This is where you show your thinking, not just the outcome.</p>
+    <ul class="content-list">
+      <li>Key decision or step one — explain briefly why you made this choice</li>
+      <li>Key decision or step two — what tradeoffs did you consider?</li>
+      <li>Key decision or step three — what did you learn from this?</li>
+      <li>Key decision or step four — add or remove bullets as needed</li>
+    </ul>
+  </div>
+ 
+  <hr class="divider" />
+ 
+  <!-- TECH STACK -->
+  <div class="content-section">
+    <h2>Technologies Used</h2>
+    <p>The tools, languages, and frameworks that made this project possible.</p>
+    <div class="tech-grid">
+      <span class="tech-tag">Language / Framework</span><!-- replace with your actual stack -->
+      <span class="tech-tag">Tool or Library</span>
+      <span class="tech-tag">Tool or Library</span>
+      <span class="tech-tag">Tool or Library</span>
+    </div>
+  </div>
+ 
+  <!-- OUTCOMES -->
+  <div class="content-section">
+    <h2>Outcomes & Takeaways</h2>
+    <p>What did this project produce? What did you learn? If it's coursework, what grade or feedback did you get? If it's a real product, what impact did it have?</p>
+    <ul class="content-list">
+      <li>Outcome or learning one</li>
+      <li>Outcome or learning two</li>
+      <li>Outcome or learning three</li>
+    </ul>
+  </div>
+ 
+  <!-- LINKS (optional) -->
+  <div class="content-section">
+    <h2>Links</h2>
+    <div style="display:flex; gap:0.75rem; flex-wrap:wrap; margin-top:0.5rem;">
+      <a href="https://github.com/yourusername/repo" target="_blank" style="display:inline-block; padding:0.65rem 1.5rem; border-radius:100px; background:var(--terracotta); color:var(--cream); font-family:var(--sans); font-size:0.88rem; font-weight:500; text-decoration:none; transition:background 0.2s;" onmouseover="this.style.background='#b8522a'" onmouseout="this.style.background='#D36135'">View on GitHub</a>
+      <a href="#" target="_blank" style="display:inline-block; padding:0.65rem 1.5rem; border-radius:100px; background:var(--teal); color:var(--cream); font-family:var(--sans); font-size:0.88rem; font-weight:500; text-decoration:none; transition:background 0.2s;" onmouseover="this.style.background='#384D48'" onmouseout="this.style.background='#549F93'">Live Demo</a>
+    </div>
+  </div>
+ 
+  <!-- PREV / NEXT NAVIGATION -->
+  <nav class="project-nav" aria-label="Project navigation">
+    <a href="previous-project.html">
+      <span class="nav-dir">← Previous</span>
+      <span class="nav-title">Previous Project Name</span>
+    </a>
+    <a href="next-project.html" class="next">
+      <span class="nav-dir">Next →</span>
+      <span class="nav-title">Next Project Name</span>
+    </a>
+  </nav>
+ 
+</div><!-- end project-body -->
+ 
+<footer>
+  <p>© 2026 Morgan Go · Yale University · New Haven, CT</p>
+</footer>
+ 
+</body>
+</html>
