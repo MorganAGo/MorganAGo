@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Art Portfolio — Morgan Go</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Libre+Baskerville:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --dark-green:  #384D48;
+      --teal:        #549F93;
+      --teal-light:  #6ab8ab;
+      --cream:       #FCF5C7;
+      --cream-dark:  #f0e8a8;
+      --terracotta:  #D36135;
+      --terra-dark:  #b8522a;
+      --maroon:      #2D080A;
+      --serif:       'Playfair Display', Georgia, serif;
+      --body-serif:  'Libre Baskerville', Georgia, serif;
+      --sans:        'DM Sans', system-ui, sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--sans);
+      background: var(--cream);
+      color: var(--maroon);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.1rem 6vw;
+      background: rgba(252,245,199,0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(45,8,10,0.08);
+    }
+    .nav-logo {
+      font-family: var(--serif); font-size: 1.1rem;
+      color: var(--maroon); text-decoration: none;
+    }
+    .nav-links { display: flex; gap: 0.75rem; list-style: none; }
+    .nav-links a {
+      display: inline-block; padding: 0.5rem 1.4rem; border-radius: 100px;
+      font-size: 0.88rem; font-weight: 500; font-family: var(--sans);
+      color: var(--cream); background: var(--terracotta);
+      text-decoration: none; transition: background 0.2s;
+    }
+    .nav-links a:hover { background: var(--terra-dark); }
+
+    /* ── HERO ── */
+    .hero {
+      background: var(--dark-green);
+      padding: 9rem 6vw 5rem;
+      position: relative; overflow: hidden;
+    }
+    .hero::after {
+      content: '';
+      position: absolute; bottom: -2px; left: 0; right: 0;
+      height: 60px; background: var(--cream);
+      clip-path: ellipse(55% 100% at 50% 100%);
+    }
+    .back-link {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      font-family: var(--sans); font-size: 0.82rem; font-weight: 500;
+      color: var(--teal-light); text-decoration: none; margin-bottom: 2rem;
+      transition: color 0.2s;
+    }
+    .back-link:hover { color: var(--cream); }
+    .back-link::before { content: '←'; font-size: 1rem; }
+
+    .hero-eyebrow {
+      font-family: var(--sans); font-size: 0.75rem; font-weight: 500;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--teal-light); margin-bottom: 0.75rem;
+    }
+    .hero h1 {
+      font-family: var(--serif); font-size: clamp(2.6rem, 5.5vw, 4.2rem);
+      font-weight: 800; color: var(--cream); line-height: 1.05;
+      max-width: 640px; margin-bottom: 1.25rem;
+    }
+    .hero p {
+      font-family: var(--body-serif); font-size: 1rem;
+      color: rgba(252,245,199,0.72); line-height: 1.8;
+      max-width: 520px; margin-bottom: 2.5rem;
+    }
+    .hero-chips { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+    .hero-chip {
+      font-family: var(--sans); font-size: 0.78rem; font-weight: 500;
+      padding: 0.35rem 1rem; border-radius: 100px;
+      background: rgba(84,159,147,0.2); color: var(--teal-light);
+      border: 1px solid rgba(84,159,147,0.3);
+    }
+
+    /* ── CHAPTER NAV (sticky TOC strip) ── */
+    .chapter-nav {
+      position: sticky; top: 63px; z-index: 50;
+      background: rgba(252,245,199,0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(45,8,10,0.07);
+      padding: 0.7rem 6vw;
+      display: flex; gap: 0.5rem; flex-wrap: wrap;
+      align-items: center;
+    }
+    .chapter-nav a {
+      font-family: var(--sans); font-size: 0.8rem; font-weight: 500;
+      padding: 0.35rem 1rem; border-radius: 100px;
+      text-decoration: none; border: 1.5px solid transparent;
+      color: var(--maroon); transition: all 0.2s;
+    }
+    .chapter-nav a:hover {
+      border-color: var(--terracotta); color: var(--terracotta);
+    }
+    .chapter-nav-dot {
+      width: 4px; height: 4px; border-radius: 50%;
+      background: rgba(45,8,10,0.2); flex-shrink: 0;
+    }
+
+    /* ── BODY WRAPPER ── */
+    .body-wrap { padding: 5rem 6vw; max-width: 1100px; margin: 0 auto; }
+
+    /* ── GAME CHAPTER ── */
+    .game-chapter { margin-bottom: 6rem; }
+
+    /* Chapter header: accent bar + title row */
+    .chapter-header {
+      display: flex; align-items: flex-start; gap: 1.5rem;
+      margin-bottom: 2.5rem;
+    }
+    .chapter-accent {
+      width: 5px; border-radius: 100px; flex-shrink: 0;
+      align-self: stretch; min-height: 80px;
+    }
+    .chapter-header-text { flex: 1; }
+    .chapter-year {
+      font-family: var(--sans); font-size: 0.72rem; font-weight: 500;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      color: rgba(45,8,10,0.4); margin-bottom: 0.3rem;
+    }
+    .chapter-header-text h2 {
+      font-family: var(--serif); font-size: clamp(1.9rem, 3.5vw, 2.8rem);
+      color: var(--maroon); line-height: 1.1; margin-bottom: 0.4rem;
+    }
+    .chapter-studio {
+      font-family: var(--sans); font-size: 0.82rem; font-weight: 500;
+      color: var(--teal); margin-bottom: 0.9rem;
+    }
+    .chapter-desc {
+      font-family: var(--body-serif); font-size: 0.88rem;
+      color: var(--maroon); line-height: 1.85; max-width: 620px;
+      opacity: 0.78;
+    }
+    .chapter-roles {
+      display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 0.9rem;
+    }
+    .role-tag {
+      font-family: var(--sans); font-size: 0.72rem; font-weight: 500;
+      padding: 0.25rem 0.75rem; border-radius: 100px;
+      background: rgba(211,97,53,0.1); color: var(--terracotta);
+      border: 1px solid rgba(211,97,53,0.2);
+    }
+
+    /* Art grid */
+    .art-grid {
+      display: grid;
+      gap: 1rem;
+    }
+    .art-grid.layout-3 { grid-template-columns: repeat(3, 1fr); }
+    .art-grid.layout-2 { grid-template-columns: repeat(2, 1fr); }
+    .art-grid.layout-mixed {
+      grid-template-columns: repeat(6, 1fr);
+    }
+
+    .art-tile {
+      border-radius: 16px; overflow: hidden;
+      background: var(--dark-green);
+      position: relative;
+      aspect-ratio: 4/3;
+      cursor: default;
+    }
+    .art-tile.tall { aspect-ratio: 3/4; }
+    .art-tile.wide { aspect-ratio: 16/7; }
+    .art-tile.square { aspect-ratio: 1; }
+
+    /* Mixed layout span helpers */
+    .art-grid.layout-mixed .art-tile { grid-column: span 2; }
+    .art-grid.layout-mixed .art-tile.span-3 { grid-column: span 3; }
+    .art-grid.layout-mixed .art-tile.span-2 { grid-column: span 2; }
+
+    .art-tile img {
+      width: 100%; height: 100%; object-fit: cover;
+      display: block; transition: transform 0.4s ease;
+    }
+    .art-tile:hover img { transform: scale(1.03); }
+
+    /* Placeholder state */
+    .art-tile .tile-placeholder {
+      width: 100%; height: 100%;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: 0.5rem; padding: 1.5rem; text-align: center;
+    }
+    .tile-placeholder .placeholder-icon {
+      font-size: 1.8rem; opacity: 0.35;
+    }
+    .tile-placeholder .placeholder-label {
+      font-family: var(--sans); font-size: 0.75rem; font-weight: 500;
+      color: rgba(252,245,199,0.5); line-height: 1.4;
+    }
+    .tile-placeholder .placeholder-type {
+      font-family: var(--sans); font-size: 0.65rem;
+      color: rgba(252,245,199,0.28); letter-spacing: 0.06em;
+      text-transform: uppercase; margin-top: 0.1rem;
+    }
+
+    /* Tile caption overlay on hover */
+    .art-tile .tile-caption {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      background: linear-gradient(transparent, rgba(45,8,10,0.75));
+      padding: 2rem 1rem 0.85rem;
+      opacity: 0; transition: opacity 0.25s;
+    }
+    .art-tile:hover .tile-caption { opacity: 1; }
+    .tile-caption span {
+      font-family: var(--sans); font-size: 0.75rem; font-weight: 500;
+      color: rgba(252,245,199,0.9);
+    }
+
+    /* Accent color per game */
+    .accent-encore    { background: #7B5EA7; } /* soft violet */
+    .accent-boola     { background: var(--teal); }
+    .accent-flower    { background: #C96B8A; } /* dusty rose */
+    .accent-27photos  { background: var(--terracotta); }
+    .accent-misc      { background: var(--dark-green); }
+
+    /* Placeholder bg tints per game */
+    .art-tile.tint-encore    { background: #2e2240; }
+    .art-tile.tint-boola     { background: #1d3d38; }
+    .art-tile.tint-flower    { background: #3d1f2a; }
+    .art-tile.tint-27photos  { background: #3b1e12; }
+    .art-tile.tint-misc      { background: var(--dark-green); }
+
+    /* ── DIVIDER ── */
+    .chapter-divider {
+      border: none;
+      border-top: 1px solid rgba(45,8,10,0.1);
+      margin-bottom: 6rem;
+    }
+
+    /* ── MISC SECTION ── */
+    .misc-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.9rem;
+    }
+    /* staggered heights via nth-child */
+    .misc-grid .art-tile:nth-child(odd)  { aspect-ratio: 3/4; }
+    .misc-grid .art-tile:nth-child(even) { aspect-ratio: 4/3; }
+
+    /* ── BACK TO PORTFOLIO ── */
+    .back-section {
+      text-align: center; padding: 3rem 0 5rem;
+    }
+    .back-btn {
+      display: inline-block; padding: 0.8rem 2.2rem; border-radius: 100px;
+      font-family: var(--sans); font-size: 0.9rem; font-weight: 500;
+      text-decoration: none; background: var(--teal); color: var(--cream);
+      transition: background 0.2s;
+    }
+    .back-btn:hover { background: var(--dark-green); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--maroon); color: rgba(252,245,199,0.45);
+      text-align: center; padding: 1.5rem;
+      font-family: var(--sans); font-size: 0.8rem;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .art-grid.layout-3 { grid-template-columns: repeat(2, 1fr); }
+      .art-grid.layout-mixed { grid-template-columns: repeat(4, 1fr); }
+      .art-grid.layout-mixed .art-tile { grid-column: span 2; }
+      .art-grid.layout-mixed .art-tile.span-3 { grid-column: span 4; }
+      .misc-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 600px) {
+      nav { padding: 0.85rem 1rem; }
+      .nav-links a { padding: 0.4rem 1rem; font-size: 0.8rem; }
+      .body-wrap { padding: 3rem 5vw; }
+      .hero { padding: 7rem 5vw 4rem; }
+      .chapter-nav { top: 57px; padding: 0.6rem 5vw; }
+      .art-grid.layout-3,
+      .art-grid.layout-2,
+      .art-grid.layout-mixed { grid-template-columns: 1fr 1fr; }
+      .art-grid.layout-mixed .art-tile,
+      .art-grid.layout-mixed .art-tile.span-3 { grid-column: span 1; }
+      .misc-grid { grid-template-columns: 1fr 1fr; }
+      .misc-grid .art-tile { aspect-ratio: 3/4; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="../index.html" class="nav-logo">Morgan Go</a>
+  <ul class="nav-links">
+    <li><a href="../index.html#projects">Projects</a></li>
+    <li><a href="../index.html#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <a href="../index.html#projects" class="back-link">Back to projects</a>
+  <div class="hero-eyebrow">Art Portfolio · Amoriem Labs &amp; Personal</div>
+  <h1>Games I've Drawn For</h1>
+  <p>Character design, backgrounds, concept art, and UI illustration across four games with Amoriem Labs — Yale's game development studio — plus personal sketchbook work.</p>
+  <div class="hero-chips">
+    <span class="hero-chip">2025 – 2026</span>
+    <span class="hero-chip">Amoriem Labs</span>
+    <span class="hero-chip">Procreate · Photoshop · Illustrator</span>
+    <span class="hero-chip">4 Games</span>
+  </div>
+</section>
+
+<!-- STICKY CHAPTER NAV -->
+<div class="chapter-nav">
+  <a href="#encore">Encore!</a>
+  <div class="chapter-nav-dot"></div>
+  <a href="#boola">Boola Dash</a>
+  <div class="chapter-nav-dot"></div>
+  <a href="#flower">Flower Mama</a>
+  <div class="chapter-nav-dot"></div>
+  <a href="#27photos">27 Photos</a>
+  <div class="chapter-nav-dot"></div>
+  <a href="#misc">Misc</a>
+</div>
+
+<div class="body-wrap">
+
+  <!-- ══ ENCORE! ══ -->
+  <section class="game-chapter" id="encore">
+    <div class="chapter-header">
+      <div class="chapter-accent accent-encore"></div>
+      <div class="chapter-header-text">
+        <div class="chapter-year">Amoriem Labs · 2025</div>
+        <h2>Encore!</h2>
+        <div class="chapter-studio">Available on Steam</div>
+        <p class="chapter-desc">A rhythm-meets-visual-novel game set backstage at a music competition. I contributed character concept art, background illustrations, and environmental assets for the game's stage and dressing room scenes.</p>
+        <div class="chapter-roles">
+          <span class="role-tag">Character Design</span>
+          <span class="role-tag">Background Art</span>
+          <span class="role-tag">Concept Illustration</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3-wide grid, 6 pieces -->
+    <div class="art-grid layout-mixed">
+      <div class="art-tile tint-encore span-3">
+        <div class="tile-placeholder">
+          <div class="placeholder-icon">🎭</div>
+          <div class="placeholder-label">Main cast character sheet</div>
+          <div class="placeholder-type">Character Design</div>
+        </div>
+        <div class="tile-caption"><span>Main cast — character sheet</span></div>
+      </div>
+      <div class="art-tile tint-encore span-3">
+        <div class="tile-placeholder">
+          <div class="placeholder-icon">🎪</div>
+          <div class="placeholder-label">Concert stage background</div>
+          <div class="placeholder-type">Environment Art</div>
+        </div>
+        <div class="tile-caption"><span>Concert stage — background</span></div>
+      </div>
+      <div class="art-tile tint-encore span-2">
+        <div class="tile-placeholder">
+          <div class="placeholder-icon">✏️</div>
+          <div class="placeholder-label">Character concept sketches</div>
+          <div class="placeholder-type">Concept Art</div>
+        </div>
+        <div class="tile-caption"><span>Concept sketches</span></div>
+      </div>
+      <div class="art-tile tint-encore span-2">
+        <div class="tile-placeholder">
+          <div class="placeholder-icon">🏠</div>
+          <div class="placeholder-label">Dressing room interior</div>
+          <div class="placeholder-type">Environment Art</div>
+        </div>
+        <div class="tile-caption"><span>Dressing room interior</span></div>
+      </div>
+      <div class="art-tile tint-encore span-2">
+        <div class="tile-placeholder">
+          <div class="placeholder-icon">🎨</div>
+          <div class="placeholder-label">Color palette explorations</div>
+          <div class="placeholder-type">Visual Development</div>
+        </div>
+        <div class="tile-caption"><span>Color explorations</span></div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="chapter-divider" />
+
+  <!-- ══ BOOLA DASH ══ -->
+  <section class="game-chapter" id="boola">
+    <div class="chapter-header">
+      <div class="chapter-accent accent-boola"></div>
+      <div class="chapter-header-text">
+        <div class="chapter-year">Amoriem Labs · 2025</div>
+        <h2>Boola Dash</h2>
+        <div class="chapter-studio">Amoriem Labs</div>
+        <p class="chapter-desc">A fast-paced arcade runner set in a stylized Yale-inspired world. I designed the player character sprites, UI elements, and obstacle illustrations that give the game its visual personality.</p>
+        <div class="chapter-roles">
+          <span class="role-tag">Sprite Art</span>
+          <span class="role-tag">UI Illustration</span>
+          <span class="role-tag">Character Design</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="art-grid layout-3">
+      <div class="art-tile tint-boola">
+        <div class="tile-placeholder">
+          <div class="placeholder-icon">🏃</div>
+          <div class="placeholder-label">Player character sprite sheet</div>
+          <div class="placeholder-type">Sprite Art</div>
+        </div>
+        <div class="tile-caption"><span>Player sprite sheet</span></div>
+      </div>
+      <div class="art-tile tint-boola">
+        <div class="tile-placeholder">
+          <div class="placeholder-icon">🎮</div>
+          <div class="placeholder-label">UI / HUD elements</div>
+          <div class="placeholder-type">UI Design</div>
+        </div>
+        <div class="tile-caption"><span>UI &amp; HUD elements</span></div>
+      </div>
+      <div class="art-tile tint-boola">
+        <div class="tile-placeholder">
+          <div class="placeholder-icon">🌆</div>
+          <div class="placeholder-label">Scrolling background tiles</div>
+          <div class="placeholder-type">Environment Art</div>
+        </div>
+        <div class="tile-caption"><span>Scrolling background tiles</span></div>
+      </div>
+      <div class="art-tile tint-boola">
+        <div class="tile-placeholder">
+          <div class="placeholder-icon">⚡</div>
+          <div class="placeholder-label">Obstacle designs</div>
+          <div class="placeholder-type">Prop Art</div>
+        </div>
+        <div class="tile-caption"><span>Obstacle designs</span></div>
+      </div>
+      <div class="art-tile tint-boola">
+        <div class="tile-placeholder">
+          <div class="placeholder-icon">✏️</div>
+          <div class="placeholder-label">Rough concepts &amp; thumbnails</div>
+          <div class="placeholder-type">Concept Art</div>
+        </div>
+        <div class="tile-caption"><span>Concepts &amp; thumbnails</span></div>
+      </div>
+      <div class="art-tile tint-boola">
+        <div class="tile-placeholder">
+          <div class="placeholder-icon">🎯</div>
+          <div class="placeholder-label">Power-up icon set</div>
+          <div class="placeholder-type">Icon Design</div>
+        </div>
+        <div class="tile-caption"><span>Power-up icon set</span></div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="chapter-divider" />
+
+  <!-- ══ FLOWER MAMA ══ -->
+  <section class="game-chapter" id="flower">
+    <div class="chapter-header">
+      <div class="chapter-accent accent-flower"></div>
+      <div class="chapter-header-text">
+        <div class="chapter-year">Amoriem Labs · 2026</div>
+        <h2>Flower Mama</h2>
+        <div class="chapter-studio">Amoriem Labs — Game Jam Prototype</div>
+        <p class="chapter-desc">Originally built in 48 hours during a game jam, Flower Mama is a cozy gifting sim about sending hand-picked bouquets to people you love. I created the floral illustrations, character expressions, and soft UI language that define the game's warmth.</p>
+        <div class="chapter-roles">
+          <span class="role-tag">Floral Illustration</span>
+          <span class="role-tag">Character Expression</span>
+          <span class="role-tag">UI / Visual Language</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="art-grid layout-mixed">
+      <div class="art-tile tint-flower span-2">
+        <div class="tile-placeholder">
+          <div class="placeholder-icon">🌸</div>
+          <div class="placeholder-label">Flower bouquet illustrations</div>
+          <div class="placeholder-type">Prop Illustration</div>
+        </div>
+        <div class="tile-caption"><span>Bouquet illustrations</span></div>
+      </div>
+      <div class="art-tile tint-flower span-2">
+        <div class="tile-placeholder">
+          <div class="placeholder-icon">💌</div>
+          <div class="placeholder-label">Character expression sheet</div>
+          <div class="placeholder-type">Character Art</div>
+        </div>
+        <div class="tile-caption"><span>Character expressions</span></div>
+      </div>
+      <div class="art-tile tint-flower span-2">
+        <div class="tile-placeholder">
+          <div class="placeholder-icon">🌿</div>
+          <div class="placeholder-label">UI cards and menu art</div>
+          <div class="placeholder-type">UI Illustration</div>
+        </div>
+        <div class="tile-caption"><span>UI cards &amp; menus</span></div>
+      </div>
+      <div class="art-tile tint-flower span-3">
+        <div class="tile-placeholder">
+          <div class="placeholder-icon">🏡</div>
+          <div class="placeholder-label">Garden scene — main background</div>
+          <div class="placeholder-type">Environment Art</div>
+        </div>
+        <div class="tile-caption"><span>Garden scene — main background</span></div>
+      </div>
+      <div class="art-tile tint-flower span-3">
+        <div class="tile-placeholder">
+          <div class="placeholder-icon">✏️</div>
+          <div class="placeholder-label">Game jam sketches &amp; initial concepts</div>
+          <div class="placeholder-type">Concept Art</div>
+        </div>
+        <div class="tile-caption"><span>Game jam sketches</span></div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="chapter-divider" />
+
+  <!-- ══ 27 PHOTOS ══ -->
+  <section class="game-chapter" id="27photos">
+    <div class="chapter-header">
+      <div class="chapter-accent accent-27photos"></div>
+      <div class="chapter-header-text">
+        <div class="chapter-year">Amoriem Labs · 2026</div>
+        <h2>27 Photos</h2>
+        <div class="chapter-studio">Amoriem Labs</div>
+        <p class="chapter-desc">A mystery game built around a single disposable camera. I worked on the visual storytelling assets — illustrated photos, environmental details, and the handmade graphic design language that makes the world feel found rather than built.</p>
+        <div class="chapter-roles">
+          <span class="role-tag">Illustrated Photography</span>
+          <span class="role-tag">Environmental Detail</span>
+          <span class="role-tag">Graphic Design</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="art-grid layout-3">
+      <div class="art-tile tint-27photos">
+        <div class="tile-placeholder">
+          <div class="placeholder-icon">📷</div>
+          <div class="placeholder-label">Illustrated in-game photos</div>
+          <div class="placeholder-type">Prop Illustration</div>
+        </div>
+        <div class="tile-caption"><span>In-game photo illustrations</span></div>
+      </div>
+      <div class="art-tile tint-27photos">
+        <div class="tile-placeholder">
+          <div class="placeholder-icon">🗺️</div>
+          <div class="placeholder-label">Scene environment art</div>
+          <div class="placeholder-type">Environment Art</div>
+        </div>
+        <div class="tile-caption"><span>Scene environments</span></div>
+      </div>
+      <div class="art-tile tint-27photos">
+        <div class="tile-placeholder">
+          <div class="placeholder-icon">📋</div>
+          <div class="placeholder-label">Diegetic UI — notes &amp; documents</div>
+          <div class="placeholder-type">Graphic Design</div>
+        </div>
+        <div class="tile-caption"><span>Notes &amp; document props</span></div>
+      </div>
+      <div class="art-tile tint-27photos">
+        <div class="tile-placeholder">
+          <div class="placeholder-icon">🌙</div>
+          <div class="placeholder-label">Mood / atmosphere studies</div>
+          <div class="placeholder-type">Visual Development</div>
+        </div>
+        <div class="tile-caption"><span>Mood &amp; atmosphere studies</span></div>
+      </div>
+      <div class="art-tile tint-27photos">
+        <div class="tile-placeholder">
+          <div class="placeholder-icon">🔍</div>
+          <div class="placeholder-label">Detail &amp; texture work</div>
+          <div class="placeholder-type">Surface Detail</div>
+        </div>
+        <div class="tile-caption"><span>Details &amp; textures</span></div>
+      </div>
+      <div class="art-tile tint-27photos">
+        <div class="tile-placeholder">
+          <div class="placeholder-icon">✏️</div>
+          <div class="placeholder-label">Early concept sketches</div>
+          <div class="placeholder-type">Concept Art</div>
+        </div>
+        <div class="tile-caption"><span>Early concept sketches</span></div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="chapter-divider" />
+
+  <!-- ══ MISC SKETCHBOOK ══ -->
+  <section class="game-chapter" id="misc">
+    <div class="chapter-header">
+      <div class="chapter-accent accent-misc"></div>
+      <div class="chapter-header-text">
+        <div class="chapter-year">Personal · Ongoing</div>
+        <h2>Sketchbook &amp; Personal Work</h2>
+        <div class="chapter-studio">Personal Illustration</div>
+        <p class="chapter-desc">Drawings made for their own sake — character studies, fashion illustration, observational sketches, and experiments between projects. The stuff that doesn't belong to a game but belongs to the practice.</p>
+        <div class="chapter-roles">
+          <span class="role-tag">Illustration</span>
+          <span class="role-tag">Character Studies</span>
+          <span class="role-tag">Fashion Sketches</span>
+          <span class="role-tag">Sketchbook</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="misc-grid">
+      <div class="art-tile tint-misc">
+        <div class="tile-placeholder">
+          <div class="placeholder-icon">👗</div>
+          <div class="placeholder-label">Fashion illustration</div>
+          <div class="placeholder-type">Personal</div>
+        </div>
+        <div class="tile-caption"><span>Fashion illustration</span></div>
+      </div>
+      <div class="art-tile tint-misc">
+        <div class="tile-placeholder">
+          <div class="placeholder-icon">🙂</div>
+          <div class="placeholder-label">Character study</div>
+          <div class="placeholder-type">Personal</div>
+        </div>
+        <div class="tile-caption"><span>Character study</span></div>
+      </div>
+      <div class="art-tile tint-misc">
+        <div class="tile-placeholder">
+          <div class="placeholder-icon">🌸</div>
+          <div class="placeholder-label">Observational sketch</div>
+          <div class="placeholder-type">Personal</div>
+        </div>
+        <div class="tile-caption"><span>Observational sketch</span></div>
+      </div>
+      <div class="art-tile tint-misc">
+        <div class="tile-placeholder">
+          <div class="placeholder-icon">✍️</div>
+          <div class="placeholder-label">Sketchbook page</div>
+          <div class="placeholder-type">Personal</div>
+        </div>
+        <div class="tile-caption"><span>Sketchbook page</span></div>
+      </div>
+      <div class="art-tile tint-misc">
+        <div class="tile-placeholder">
+          <div class="placeholder-icon">🎨</div>
+          <div class="placeholder-label">Color experiment</div>
+          <div class="placeholder-type">Personal</div>
+        </div>
+        <div class="tile-caption"><span>Color experiment</span></div>
+      </div>
+      <div class="art-tile tint-misc">
+        <div class="tile-placeholder">
+          <div class="placeholder-icon">🖊️</div>
+          <div class="placeholder-label">Line study</div>
+          <div class="placeholder-type">Personal</div>
+        </div>
+        <div class="tile-caption"><span>Line study</span></div>
+      </div>
+      <div class="art-tile tint-misc">
+        <div class="tile-placeholder">
+          <div class="placeholder-icon">👁️</div>
+          <div class="placeholder-label">Portrait sketch</div>
+          <div class="placeholder-type">Personal</div>
+        </div>
+        <div class="tile-caption"><span>Portrait sketch</span></div>
+      </div>
+      <div class="art-tile tint-misc">
+        <div class="tile-placeholder">
+          <div class="placeholder-icon">🌿</div>
+          <div class="placeholder-label">Environment study</div>
+          <div class="placeholder-type">Personal</div>
+        </div>
+        <div class="tile-caption"><span>Environment study</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BACK BUTTON -->
+  <div class="back-section">
+    <a href="../index.html#projects" class="back-btn">← Back to all projects</a>
+  </div>
+
+</div><!-- end body-wrap -->
+
+<footer>
+  <p>© 2026 Morgan Go · Yale University · New Haven, CT</p>
+</footer>
+
+</body>
+</html>

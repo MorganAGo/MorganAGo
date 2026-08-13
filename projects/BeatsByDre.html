@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Beats by Dre In-Store Research — Morgan Go</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Libre+Baskerville:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --dark-green:  #384D48;
+      --teal:        #549F93;
+      --teal-light:  #6ab8ab;
+      --cream:       #FCF5C7;
+      --terracotta:  #D36135;
+      --terra-dark:  #b8522a;
+      --maroon:      #2D080A;
+      --serif: 'Playfair Display', Georgia, serif;
+      --body-serif: 'Libre Baskerville', Georgia, serif;
+      --sans: 'DM Sans', system-ui, sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--sans);
+      background: var(--cream);
+      color: var(--maroon);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* NAV */
+    .site-nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.1rem 6vw;
+      background: rgba(252,245,199,0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(45,8,10,0.08);
+    }
+    .nav-logo {
+      font-family: var(--serif);
+      font-size: 1.1rem;
+      color: var(--maroon);
+      text-decoration: none;
+    }
+    .nav-links { display: flex; gap: 0.75rem; list-style: none; }
+    .nav-links a {
+      display: inline-block; padding: 0.5rem 1.4rem; border-radius: 100px;
+      font-size: 0.88rem; font-weight: 500; font-family: var(--sans);
+      color: var(--cream); background: var(--terracotta);
+      text-decoration: none; transition: background 0.2s;
+    }
+    .nav-links a:hover { background: var(--terra-dark); }
+
+    /* HERO BANNER */
+    .project-hero {
+      background: var(--dark-green);
+      padding: 9rem 6vw 5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .project-hero::after {
+      content: '';
+      position: absolute;
+      bottom: -2px; left: 0; right: 0;
+      height: 60px;
+      background: var(--cream);
+      clip-path: ellipse(55% 100% at 50% 100%);
+    }
+    .back-link {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      font-family: var(--sans); font-size: 0.82rem; font-weight: 500;
+      color: var(--teal-light); text-decoration: none;
+      margin-bottom: 2rem;
+      transition: color 0.2s;
+    }
+    .back-link:hover { color: var(--cream); }
+    .back-link::before { content: '←'; font-size: 1rem; }
+
+    .project-type-label {
+      font-family: var(--sans); font-size: 0.75rem; font-weight: 500;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--teal-light); margin-bottom: 0.75rem;
+    }
+    .project-hero h1 {
+      font-family: var(--serif); font-size: clamp(2.4rem, 5vw, 4rem);
+      font-weight: 800; color: var(--cream); line-height: 1.1;
+      max-width: 760px; margin-bottom: 1.5rem;
+    }
+    .project-hero .tagline {
+      font-family: var(--body-serif); font-size: 1rem;
+      color: rgba(252,245,199,0.75); line-height: 1.8;
+      max-width: 600px; margin-bottom: 2.5rem;
+    }
+    .meta-chips { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+    .meta-chip {
+      font-family: var(--sans); font-size: 0.78rem; font-weight: 500;
+      padding: 0.35rem 1rem; border-radius: 100px;
+      background: rgba(84,159,147,0.25);
+      color: var(--teal-light);
+      border: 1px solid rgba(84,159,147,0.35);
+    }
+    .meta-chip.highlight {
+      background: var(--terracotta); color: var(--cream); border-color: transparent;
+    }
+
+    /* MAIN CONTENT */
+    .project-body {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 5rem 6vw;
+    }
+
+    /* STATS ROW */
+    .stats-row {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 1rem; margin-bottom: 4rem;
+    }
+    .stat-card {
+      background: var(--dark-green); border-radius: 16px;
+      padding: 1.5rem 1.25rem;
+    }
+    .stat-card .stat-label {
+      font-family: var(--sans); font-size: 0.72rem; font-weight: 500;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--teal-light); margin-bottom: 0.4rem;
+    }
+    .stat-card .stat-value {
+      font-family: var(--serif); font-size: 1.2rem;
+      color: var(--cream); line-height: 1.3;
+    }
+
+    /* SECTIONS */
+    .content-section { margin-bottom: 3.5rem; }
+    .content-section h2 {
+      font-family: var(--serif); font-size: 1.7rem;
+      color: var(--maroon); margin-bottom: 1rem;
+    }
+    .content-section h3 {
+      font-family: var(--sans); font-size: 1rem; font-weight: 500;
+      letter-spacing: 0.06em; text-transform: uppercase;
+      color: var(--teal); margin: 1.75rem 0 0.6rem;
+    }
+    .content-section p {
+      font-family: var(--body-serif); font-size: 0.95rem;
+      color: var(--maroon); line-height: 1.9;
+      margin-bottom: 1rem;
+    }
+    .content-section p:last-child { margin-bottom: 0; }
+
+    /* BULLET LIST */
+    .content-list {
+      list-style: none; display: flex; flex-direction: column; gap: 0.65rem;
+      margin-top: 0.5rem;
+    }
+    .content-list li {
+      font-family: var(--sans); font-size: 0.92rem;
+      color: var(--maroon); line-height: 1.7;
+      padding-left: 1.4rem; position: relative;
+    }
+    .content-list li::before {
+      content: ''; position: absolute; left: 0; top: 0.6em;
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--terracotta);
+    }
+
+    /* DIVIDER */
+    .divider {
+      border: none; border-top: 1px solid rgba(45,8,10,0.12);
+      margin: 3.5rem 0;
+    }
+
+    /* TECH STACK GRID */
+    .tech-grid { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.75rem; }
+    .tech-tag {
+      font-family: var(--sans); font-size: 0.82rem; font-weight: 500;
+      padding: 0.4rem 1rem; border-radius: 100px;
+      background: rgba(211,97,53,0.12);
+      color: var(--terracotta);
+      border: 1px solid rgba(211,97,53,0.25);
+    }
+
+    /* CALLOUT / HIGHLIGHT BOX */
+    .callout {
+      background: var(--dark-green); border-radius: 16px;
+      padding: 1.75rem 2rem; margin: 2rem 0;
+    }
+    .callout p {
+      font-family: var(--body-serif); font-size: 1rem;
+      color: rgba(252,245,199,0.88); line-height: 1.85;
+      font-style: italic; margin: 0;
+    }
+
+    /* FINDINGS GRID — 2-col quote cards */
+    .findings-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin: 1.25rem 0 2rem;
+    }
+    .finding-card {
+      background: rgba(84,159,147,0.1);
+      border: 1px solid rgba(84,159,147,0.25);
+      border-radius: 14px;
+      padding: 1.25rem 1.25rem 1rem;
+    }
+    .finding-card .finding-label {
+      font-family: var(--sans); font-size: 0.7rem; font-weight: 500;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--teal); margin-bottom: 0.5rem;
+    }
+    .finding-card p {
+      font-family: var(--body-serif); font-size: 0.88rem;
+      color: var(--maroon); line-height: 1.75;
+      font-style: italic; margin: 0;
+    }
+
+    /* INSIGHT CALLOUT STRIP */
+    .insight-strip {
+      display: flex; gap: 1rem; margin: 1.5rem 0;
+    }
+    .insight-number {
+      flex-shrink: 0;
+      width: 2.5rem; height: 2.5rem;
+      border-radius: 50%;
+      background: var(--terracotta);
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--serif); font-size: 1.1rem; color: var(--cream);
+      font-weight: 700;
+    }
+    .insight-text {
+      font-family: var(--sans); font-size: 0.93rem;
+      color: var(--maroon); line-height: 1.7;
+      padding-top: 0.35rem;
+    }
+    .insight-text strong { font-weight: 500; }
+
+    /* NEXT / PREV NAVIGATION */
+    .project-nav {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 1rem; margin-top: 5rem;
+    }
+    .project-nav a {
+      background: var(--dark-green); border-radius: 16px;
+      padding: 1.5rem; text-decoration: none;
+      transition: background 0.2s;
+      display: flex; flex-direction: column; gap: 0.3rem;
+    }
+    .project-nav a:hover { background: #2e403b; }
+    .project-nav a.next { text-align: right; }
+    .project-nav .nav-dir {
+      font-family: var(--sans); font-size: 0.72rem; font-weight: 500;
+      letter-spacing: 0.1em; text-transform: uppercase; color: var(--teal-light);
+    }
+    .project-nav .nav-title {
+      font-family: var(--serif); font-size: 1.05rem; color: var(--cream);
+    }
+
+    /* FOOTER */
+    footer {
+      background: var(--maroon); color: rgba(252,245,199,0.45);
+      text-align: center; padding: 1.5rem;
+      font-family: var(--sans); font-size: 0.8rem;
+    }
+
+    /* MOBILE */
+    @media (max-width: 640px) {
+      .project-hero { padding: 7rem 6vw 4rem; }
+      .project-body { padding: 3rem 6vw; }
+      .project-nav { grid-template-columns: 1fr; }
+      .project-nav a.next { text-align: left; }
+      .site-nav { padding: 0.9rem 1rem; }
+      .nav-links a { padding: 0.4rem 1rem; font-size: 0.8rem; }
+      .findings-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="site-nav">
+  <a href="../index.html" class="nav-logo">Morgan Go</a>
+  <ul class="nav-links">
+    <li><a href="../index.html#projects">Projects</a></li>
+    <li><a href="../index.html#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="project-hero">
+  <a href="../index.html#projects" class="back-link">Back to projects</a>
+  <div class="project-type-label">Consumer Research · UX &amp; Product Strategy</div>
+  <h1>Beats by Dre: In-Store Shopper &amp; Sales Rep Research</h1>
+  <p class="tagline">An ethnographic field study uncovering why shoppers choose — or walk away from — Beats headphones at the point of sale, and what sales reps actually say to close the deal.</p>
+  <div class="meta-chips">
+    <span class="meta-chip highlight">Status: Complete</span>
+    <span class="meta-chip">Year: 2024</span>
+    <span class="meta-chip">Role: Lead Researcher</span>
+    <span class="meta-chip">Methods: Observation · Interviews · Synthesis</span>
+  </div>
+</section>
+
+<!-- BODY -->
+<div class="project-body">
+
+  <!-- STATS ROW -->
+  <div class="stats-row">
+    <div class="stat-card">
+      <div class="stat-label">Setting</div>
+      <div class="stat-value">Best Buy Retail Floor</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Participants</div>
+      <div class="stat-value">Shoppers &amp; Sales Reps</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Methods</div>
+      <div class="stat-value">Observation, Semi-structured Interviews</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Deliverables</div>
+      <div class="stat-value">Insight Themes, Interview Scripts, Recommendations</div>
+    </div>
+  </div>
+
+  <!-- OVERVIEW -->
+  <div class="content-section">
+    <h2>Overview</h2>
+    <p>This project was a primary research engagement examining the Beats by Dre in-store purchase experience at Best Buy. The goal was to understand the complete purchase journey — from the moment a shopper approaches the headphone display to the moment they decide to buy or walk away — by speaking directly with shoppers and the sales representatives who engage them every day.</p>
+    <p>Rather than relying on surveys or analytics, I designed and executed an ethnographic study that combined structured observation with semi-structured interviews across two distinct audiences: prospective customers and frontline sales reps. The dual-audience approach was intentional — it surfaced friction points that neither group could fully articulate alone.</p>
+  </div>
+
+  <hr class="divider" />
+
+  <!-- CALLOUT -->
+  <div class="callout">
+    <p>"A lot of people don't really know what features they even want." — Sales Rep, Best Buy. This single observation reframed the entire research direction: the opportunity wasn't just better marketing copy, it was closing the feature education gap at the point of sale.</p>
+  </div>
+
+  <!-- PROBLEM -->
+  <div class="content-section">
+    <h2>The Problem</h2>
+    <p>Beats occupies a contested position in the premium headphone market. On one side, Apple's AirPod ecosystem commands deep loyalty. On the other, Sony and Bose compete on audiophile credentials. Beats is neither the cheapest nor the most technically capable option — which raises a product strategy question: <em>what is the exact argument that should move a shopper from "browsing" to "buying"?</em></p>
+    <p>The research was structured around four core questions:</p>
+    <ul class="content-list">
+      <li>What are shoppers actually looking for when they approach the headphone display — design, specs, or something else?</li>
+      <li>What in-store experiences create friction or turn off potential customers?</li>
+      <li>Where do sales reps experience the most tension in Beats conversations, and what forces them off-script?</li>
+      <li>What is the single line — the closing argument — that converts a shopper into a buyer?</li>
+    </ul>
+  </div>
+
+  <!-- APPROACH -->
+  <div class="content-section">
+    <h2>My Approach</h2>
+
+    <h3>Phase 1 — Observation Plan</h3>
+    <p>Before any interviews, I designed a structured observation protocol for the Best Buy floor. This let me capture naturalistic behavior without the distortion that comes from a participant knowing they're being studied.</p>
+    <ul class="content-list">
+      <li>Documented Beats display placement relative to competing brands (Sony, Bose, Apple) and high-traffic anchors like laptops and phones</li>
+      <li>Tracked customer movement patterns — who lingered, who picked up products, who swapped Beats for a competitor and walked away</li>
+      <li>Noted ambient conversation snippets and demographic signals (solo shoppers vs. groups, age range, apparent use case)</li>
+      <li>Recorded observations via Google Docs in real time; sketched store layout and traffic flows; photos taken only when no individuals were present to protect privacy</li>
+    </ul>
+
+    <h3>Phase 2 — Interview Script Design</h3>
+    <p>I developed two separate semi-structured interview scripts — one for shoppers, one for sales reps — each organized into thematic sections. Every question was open-ended by design, with pre-planned probes to push past surface-level answers without leading the participant.</p>
+    <ul class="content-list">
+      <li><strong>Customer script</strong> covered four arcs: Brand Exposure, Discovery (what brought them in today), Decision-Making (what they're weighing), and Post-Experience Feedback</li>
+      <li><strong>Sales Rep script</strong> covered First Contact (why are customers coming in?), Convincing (what specs do you lead with?), and Post-Purchase (returns, unresolved questions)</li>
+      <li>Probes were designed as conditional branches — for example, if a customer said their last headphones were "perfect," the probe pivoted to ask why they weren't just repurchasing that model</li>
+      <li>Interviewer notes reminded me to pause before probing, avoid interrupting, and pivot to store experience if a conversation stalled</li>
+    </ul>
+
+    <h3>Phase 3 — Synthesis &amp; Thematic Coding</h3>
+    <p>After fieldwork, I organized all findings into four thematic clusters based on patterns across both audience groups. This cross-referencing between shopper self-report and sales rep observation was the key analytical move — it surfaced disconnects that neither source alone could reveal.</p>
+  </div>
+
+  <hr class="divider" />
+
+  <!-- FINDINGS -->
+  <div class="content-section">
+    <h2>Key Findings</h2>
+
+    <h3>Decision Drivers</h3>
+    <p>Shoppers consistently named longevity and audio quality as their top two decision factors, followed closely by price. Noise cancellation and microphone quality came up frequently among commuters and work-from-home buyers. Critically, reviews from third-party sources — not brand marketing — were cited as the primary trust-builder before a purchase.</p>
+
+    <div class="findings-grid">
+      <div class="finding-card">
+        <div class="finding-label">Shopper</div>
+        <p>"The longevity of headphones are their most important trait. Next comes microphone and audio quality."</p>
+      </div>
+      <div class="finding-card">
+        <div class="finding-label">Shopper</div>
+        <p>"Customer reviews from 3rd party sources are what makes me feel confident in a headphone purchase."</p>
+      </div>
+      <div class="finding-card">
+        <div class="finding-label">Shopper</div>
+        <p>"Price is a major factor in purchase."</p>
+      </div>
+      <div class="finding-card">
+        <div class="finding-label">Sales Rep</div>
+        <p>"Beats gives you a middle ground best-of-both-worlds kind of headphone."</p>
+      </div>
+    </div>
+
+    <h3>Pain Points</h3>
+    <p>The most revealing friction surfaced around feature unfamiliarity. Shoppers expressed uncertainty about tap controls, open-ear technology, and Bluetooth reconnection reliability. Sales reps independently confirmed this — they frequently see customers who can't articulate what they want, making personalized recommendations harder and the path to purchase longer.</p>
+
+    <div class="findings-grid">
+      <div class="finding-card">
+        <div class="finding-label">Shopper</div>
+        <p>"I'm very unsure about tap technology in headsets."</p>
+      </div>
+      <div class="finding-card">
+        <div class="finding-label">Sales Rep</div>
+        <p>"Usually it was like the wear-and-tear leather but lately, a lot of people have been coming in with mic problems."</p>
+      </div>
+      <div class="finding-card">
+        <div class="finding-label">Shopper</div>
+        <p>"Every time you turn the TV off, you have to reconnect it regardless."</p>
+      </div>
+      <div class="finding-card">
+        <div class="finding-label">Sales Rep</div>
+        <p>"A lot of people don't really know what features they even want."</p>
+      </div>
+    </div>
+
+    <h3>Feature Awareness &amp; Preferences</h3>
+    <p>Transparency mode resonated specifically with job-site workers. Certain technical constraints — like the Sony XM5 only allowing independent use of the right earbud — actively influenced brand switching decisions, suggesting that competitive feature comparisons are happening in real time on the floor. Many shoppers were unaware of what differentiated mid-range Beats options from premium competitors.</p>
+
+    <h3>Brand Loyalty &amp; Ecosystem Lock-in</h3>
+    <p>Apple's ecosystem was the dominant competitive force. Multiple shoppers cited iPhone connectivity and the breadth of the AirPod lineup as reasons they wouldn't seriously consider other brands — not because Beats was lacking, but because switching costs felt high. Sales reps confirmed that AirPods are the most-requested product they field questions about.</p>
+
+    <div class="findings-grid">
+      <div class="finding-card">
+        <div class="finding-label">Shopper</div>
+        <p>"I'm most likely going to stick with AirPods because they work and have easy connectivity."</p>
+      </div>
+      <div class="finding-card">
+        <div class="finding-label">Sales Rep</div>
+        <p>"Most people have Apple iPhones, so it's just easier for them."</p>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider" />
+
+  <!-- INSIGHTS -->
+  <div class="content-section">
+    <h2>Strategic Insights</h2>
+    <p>Drawing on both observation and interview data, four actionable insights emerged for Beats' product and marketing teams:</p>
+
+    <div style="margin-top: 1.5rem;">
+      <div class="insight-strip">
+        <div class="insight-number">1</div>
+        <div class="insight-text"><strong>The "middle ground" positioning is a real asset, but undersold.</strong> Sales reps spontaneously used language like "best-of-both-worlds" to describe Beats — this resonates with undecided shoppers who feel priced out of Sony but want more than entry-level audio. Beats marketing should codify and amplify this framing.</div>
+      </div>
+      <div class="insight-strip">
+        <div class="insight-number">2</div>
+        <div class="insight-text"><strong>Feature education is a conversion bottleneck.</strong> Shoppers who didn't know what they wanted were the hardest to convert. In-store displays and signage that map features to use cases (commuter, WFH, gym, gamer) could reduce the cognitive load and shorten the decision cycle.</div>
+      </div>
+      <div class="insight-strip">
+        <div class="insight-number">3</div>
+        <div class="insight-text"><strong>Third-party reviews are the real closer.</strong> Shoppers trust external reviews more than brand claims. Beats should invest in strategies that increase review volume and visibility on third-party platforms — this is where purchase confidence is actually formed, not at the display.</div>
+      </div>
+      <div class="insight-strip">
+        <div class="insight-number">4</div>
+        <div class="insight-text"><strong>Apple ecosystem lock-in requires a framing shift, not a spec battle.</strong> Trying to compete with AirPods on connectivity is a losing argument. The more productive pitch — already being made by effective sales reps — is identifying the use case where AirPods fail (outdoor jobs, gym, mic reliability) and positioning Beats as the purpose-built alternative.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- METHODS -->
+  <div class="content-section">
+    <h2>Methods &amp; Tools</h2>
+    <p>This project relied entirely on qualitative primary research — no surveys, no analytics dashboards. The strength of the approach was depth over breadth: a small number of rich, probed conversations surfaced insight that scale-first methods would have missed.</p>
+    <div class="tech-grid">
+      <span class="tech-tag">Ethnographic Observation</span>
+      <span class="tech-tag">Semi-Structured Interviews</span>
+      <span class="tech-tag">Thematic Coding</span>
+      <span class="tech-tag">Dual-Audience Research Design</span>
+      <span class="tech-tag">Affinity Mapping</span>
+      <span class="tech-tag">Google Docs (Field Notes)</span>
+    </div>
+  </div>
+
+  <!-- OUTCOMES -->
+  <div class="content-section">
+    <h2>Outcomes &amp; Takeaways</h2>
+    <p>The project produced a research package including a structured observation plan, two audience-specific interview scripts with probing logic, a themes visualization mapping quotes to insight categories, and a strategic brief with four prioritized recommendations.</p>
+    <ul class="content-list">
+      <li>Learned how to design for two very different interview audiences simultaneously while keeping a coherent analytical thread</li>
+      <li>Developed the habit of separating <em>what participants say</em> from <em>what they do</em> — the observation data frequently contradicted stated preferences, which is where the most useful insight lived</li>
+      <li>Practiced the PM skill of translating messy qualitative signal into crisp, stakeholder-ready recommendations with a clear "so what"</li>
+      <li>Developed a sharper instinct for competitive positioning: the best product argument is rarely the most technically accurate one — it's the one that fits the shopper's mental model</li>
+    </ul>
+  </div>
+
+  <!-- PREV / NEXT NAVIGATION -->
+  <nav class="project-nav" aria-label="Project navigation">
+    <a href="#">
+      <span class="nav-dir">← Previous</span>
+      <span class="nav-title">Previous Project</span>
+    </a>
+    <a href="#" class="next">
+      <span class="nav-dir">Next →</span>
+      <span class="nav-title">Next Project</span>
+    </a>
+  </nav>
+
+</div><!-- end project-body -->
+
+<footer>
+  <p>© 2026 Morgan Go · Yale University · New Haven, CT</p>
+</footer>
+
+</body>
+</html>

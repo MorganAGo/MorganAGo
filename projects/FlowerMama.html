@@ -1,0 +1,614 @@
+
+raw
+Flower mama case study · HTML
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Flower Mama Redesign — Morgan Go</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Libre+Baskerville:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+ 
+    :root {
+      --dark-green:  #384D48;
+      --teal:        #549F93;
+      --teal-light:  #6ab8ab;
+      --cream:       #FCF5C7;
+      --terracotta:  #D36135;
+      --terra-dark:  #b8522a;
+      --maroon:      #2D080A;
+      --serif: 'Playfair Display', Georgia, serif;
+      --body-serif: 'Libre Baskerville', Georgia, serif;
+      --sans: 'DM Sans', system-ui, sans-serif;
+    }
+ 
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--sans);
+      background: var(--cream);
+      color: var(--maroon);
+      -webkit-font-smoothing: antialiased;
+    }
+ 
+    /* NAV */
+    .site-nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.1rem 6vw;
+      background: rgba(252,245,199,0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(45,8,10,0.08);
+    }
+    .nav-logo {
+      font-family: var(--serif);
+      font-size: 1.1rem;
+      color: var(--maroon);
+      text-decoration: none;
+    }
+    .nav-links { display: flex; gap: 0.75rem; list-style: none; }
+    .nav-links a {
+      display: inline-block; padding: 0.5rem 1.4rem; border-radius: 100px;
+      font-size: 0.88rem; font-weight: 500; font-family: var(--sans);
+      color: var(--cream); background: var(--terracotta);
+      text-decoration: none; transition: background 0.2s;
+    }
+    .nav-links a:hover { background: var(--terra-dark); }
+ 
+    /* HERO BANNER */
+    .project-hero {
+      background: var(--dark-green);
+      padding: 9rem 6vw 5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .project-hero::after {
+      content: '';
+      position: absolute;
+      bottom: -2px; left: 0; right: 0;
+      height: 60px;
+      background: var(--cream);
+      clip-path: ellipse(55% 100% at 50% 100%);
+    }
+    .back-link {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      font-family: var(--sans); font-size: 0.82rem; font-weight: 500;
+      color: var(--teal-light); text-decoration: none;
+      margin-bottom: 2rem;
+      transition: color 0.2s;
+    }
+    .back-link:hover { color: var(--cream); }
+    .back-link::before { content: '←'; font-size: 1rem; }
+ 
+    .project-type-label {
+      font-family: var(--sans); font-size: 0.75rem; font-weight: 500;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--teal-light); margin-bottom: 0.75rem;
+    }
+    .project-hero h1 {
+      font-family: var(--serif); font-size: clamp(2.4rem, 5vw, 4rem);
+      font-weight: 800; color: var(--cream); line-height: 1.1;
+      max-width: 760px; margin-bottom: 1.5rem;
+    }
+    .project-hero .tagline {
+      font-family: var(--body-serif); font-size: 1rem;
+      color: rgba(252,245,199,0.75); line-height: 1.8;
+      max-width: 600px; margin-bottom: 2.5rem;
+    }
+    .meta-chips { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+    .meta-chip {
+      font-family: var(--sans); font-size: 0.78rem; font-weight: 500;
+      padding: 0.35rem 1rem; border-radius: 100px;
+      background: rgba(84,159,147,0.25);
+      color: var(--teal-light);
+      border: 1px solid rgba(84,159,147,0.35);
+    }
+    .meta-chip.highlight {
+      background: var(--terracotta); color: var(--cream); border-color: transparent;
+    }
+ 
+    /* MAIN CONTENT */
+    .project-body {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 5rem 6vw;
+    }
+ 
+    /* STATS ROW */
+    .stats-row {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 1rem; margin-bottom: 4rem;
+    }
+    .stat-card {
+      background: var(--dark-green); border-radius: 16px;
+      padding: 1.5rem 1.25rem;
+    }
+    .stat-card .stat-label {
+      font-family: var(--sans); font-size: 0.72rem; font-weight: 500;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--teal-light); margin-bottom: 0.4rem;
+    }
+    .stat-card .stat-value {
+      font-family: var(--serif); font-size: 1.2rem;
+      color: var(--cream); line-height: 1.3;
+    }
+ 
+    /* SECTIONS */
+    .content-section { margin-bottom: 3.5rem; }
+    .content-section h2 {
+      font-family: var(--serif); font-size: 1.7rem;
+      color: var(--maroon); margin-bottom: 1rem;
+    }
+    .content-section h3 {
+      font-family: var(--sans); font-size: 1rem; font-weight: 500;
+      letter-spacing: 0.06em; text-transform: uppercase;
+      color: var(--teal); margin: 1.75rem 0 0.6rem;
+    }
+    .content-section p {
+      font-family: var(--body-serif); font-size: 0.95rem;
+      color: var(--maroon); line-height: 1.9;
+      margin-bottom: 1rem;
+    }
+    .content-section p:last-child { margin-bottom: 0; }
+ 
+    /* BULLET LIST */
+    .content-list {
+      list-style: none; display: flex; flex-direction: column; gap: 0.65rem;
+      margin-top: 0.5rem;
+    }
+    .content-list li {
+      font-family: var(--sans); font-size: 0.92rem;
+      color: var(--maroon); line-height: 1.7;
+      padding-left: 1.4rem; position: relative;
+    }
+    .content-list li::before {
+      content: ''; position: absolute; left: 0; top: 0.6em;
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--terracotta);
+    }
+ 
+    /* DIVIDER */
+    .divider {
+      border: none; border-top: 1px solid rgba(45,8,10,0.12);
+      margin: 3.5rem 0;
+    }
+ 
+    /* TECH STACK GRID */
+    .tech-grid { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.75rem; }
+    .tech-tag {
+      font-family: var(--sans); font-size: 0.82rem; font-weight: 500;
+      padding: 0.4rem 1rem; border-radius: 100px;
+      background: rgba(211,97,53,0.12);
+      color: var(--terracotta);
+      border: 1px solid rgba(211,97,53,0.25);
+    }
+ 
+    /* CALLOUT / HIGHLIGHT BOX */
+    .callout {
+      background: var(--dark-green); border-radius: 16px;
+      padding: 1.75rem 2rem; margin: 2rem 0;
+    }
+    .callout p {
+      font-family: var(--body-serif); font-size: 1rem;
+      color: rgba(252,245,199,0.88); line-height: 1.85;
+      font-style: italic; margin: 0;
+    }
+ 
+    /* 2-COL FEATURE CARDS */
+    .feature-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin: 1.25rem 0 2rem;
+    }
+    .feature-card {
+      background: rgba(84,159,147,0.1);
+      border: 1px solid rgba(84,159,147,0.25);
+      border-radius: 14px;
+      padding: 1.25rem;
+    }
+    .feature-card .feature-label {
+      font-family: var(--sans); font-size: 0.7rem; font-weight: 500;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--teal); margin-bottom: 0.5rem;
+    }
+    .feature-card p {
+      font-family: var(--sans); font-size: 0.88rem;
+      color: var(--maroon); line-height: 1.7;
+      margin: 0;
+    }
+ 
+    /* PERSONA CARDS */
+    .persona-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 1rem; margin: 1.25rem 0;
+    }
+    .persona-card {
+      background: var(--dark-green); border-radius: 14px;
+      padding: 1.5rem;
+    }
+    .persona-name {
+      font-family: var(--serif); font-size: 1.1rem;
+      color: var(--cream); margin-bottom: 0.25rem;
+    }
+    .persona-role {
+      font-family: var(--sans); font-size: 0.72rem; font-weight: 500;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--teal-light); margin-bottom: 0.9rem;
+    }
+    .persona-journey {
+      list-style: none; display: flex; flex-direction: column; gap: 0.4rem;
+    }
+    .persona-journey li {
+      font-family: var(--sans); font-size: 0.82rem;
+      color: rgba(252,245,199,0.8); line-height: 1.6;
+      padding-left: 1.1rem; position: relative;
+    }
+    .persona-journey li::before {
+      content: '→'; position: absolute; left: 0;
+      color: var(--teal-light); font-size: 0.75rem;
+    }
+    .persona-emotion {
+      margin-top: 1rem;
+      font-family: var(--body-serif); font-size: 0.8rem;
+      color: rgba(252,245,199,0.55); font-style: italic; line-height: 1.6;
+    }
+ 
+    /* INSIGHT STRIPS */
+    .insight-strip {
+      display: flex; gap: 1rem; margin: 1.5rem 0;
+    }
+    .insight-number {
+      flex-shrink: 0;
+      width: 2.5rem; height: 2.5rem;
+      border-radius: 50%;
+      background: var(--terracotta);
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--serif); font-size: 1.1rem; color: var(--cream);
+      font-weight: 700;
+    }
+    .insight-text {
+      font-family: var(--sans); font-size: 0.93rem;
+      color: var(--maroon); line-height: 1.7;
+      padding-top: 0.35rem;
+    }
+    .insight-text strong { font-weight: 500; }
+ 
+    /* NEXT / PREV NAVIGATION */
+    .project-nav {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 1rem; margin-top: 5rem;
+    }
+    .project-nav a {
+      background: var(--dark-green); border-radius: 16px;
+      padding: 1.5rem; text-decoration: none;
+      transition: background 0.2s;
+      display: flex; flex-direction: column; gap: 0.3rem;
+    }
+    .project-nav a:hover { background: #2e403b; }
+    .project-nav a.next { text-align: right; }
+    .project-nav .nav-dir {
+      font-family: var(--sans); font-size: 0.72rem; font-weight: 500;
+      letter-spacing: 0.1em; text-transform: uppercase; color: var(--teal-light);
+    }
+    .project-nav .nav-title {
+      font-family: var(--serif); font-size: 1.05rem; color: var(--cream);
+    }
+ 
+    /* FOOTER */
+    footer {
+      background: var(--maroon); color: rgba(252,245,199,0.45);
+      text-align: center; padding: 1.5rem;
+      font-family: var(--sans); font-size: 0.8rem;
+    }
+ 
+    /* MOBILE */
+    @media (max-width: 640px) {
+      .project-hero { padding: 7rem 6vw 4rem; }
+      .project-body { padding: 3rem 6vw; }
+      .project-nav { grid-template-columns: 1fr; }
+      .project-nav a.next { text-align: left; }
+      .site-nav { padding: 0.9rem 1rem; }
+      .nav-links a { padding: 0.4rem 1rem; font-size: 0.8rem; }
+      .feature-grid { grid-template-columns: 1fr; }
+      .persona-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+ 
+<!-- NAV -->
+<nav class="site-nav">
+  <a href="../index.html" class="nav-logo">Morgan Go</a>
+  <ul class="nav-links">
+    <li><a href="../index.html#projects">Projects</a></li>
+    <li><a href="../index.html#contact">Contact</a></li>
+  </ul>
+</nav>
+ 
+<!-- HERO -->
+<section class="project-hero">
+  <a href="../index.html#projects" class="back-link">Back to projects</a>
+  <div class="project-type-label">Product Strategy · UX Design · Technical Architecture</div>
+  <h1>Flower Mama: From Flash Game to Social Product</h1>
+  <p class="tagline">A full product redesign of a 2-day game jam prototype — reimagined as a cross-platform digital bouquet creator that turns a nostalgic single-player experience into a viral social gifting tool.</p>
+  <div class="meta-chips">
+    <span class="meta-chip highlight">Status: Concept</span>
+    <span class="meta-chip">Year: 2024</span>
+    <span class="meta-chip">Role: Solo PM</span>
+    <span class="meta-chip">Scope: Strategy · UX · Arch · Marketing</span>
+  </div>
+</section>
+ 
+<!-- BODY -->
+<div class="project-body">
+ 
+  <!-- STATS ROW -->
+  <div class="stats-row">
+    <div class="stat-card">
+      <div class="stat-label">Starting Point</div>
+      <div class="stat-value">2-Day Game Jam Prototype</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Deliverables</div>
+      <div class="stat-value">Strategy, UX, Architecture, GTM</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Target Platform</div>
+      <div class="stat-value">iOS, Android, Web, Desktop</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Core Mechanic</div>
+      <div class="stat-value">Send real bouquets to real people</div>
+    </div>
+  </div>
+ 
+  <!-- OVERVIEW -->
+  <div class="content-section">
+    <h2>Overview</h2>
+    <p>Flower Mama started as a 2-day game jam project — a Flash-inspired restaurant game where players fulfill flower arrangement orders by matching stats like cute, elegant, and vibrant. The prototype worked: it was cozy, satisfying, and nostalgic. But it had a ceiling. Once the novelty wore off, there was nothing to come back for and no reason to tell anyone about it.</p>
+    <p>This case study documents a complete product redesign: I took the original game's core mechanic — deliberate, expressive bouquet creation — and rebuilt the product vision around a different question. What if the flowers weren't for NPCs? What if you were making them for someone real?</p>
+    <p>The result is Flower Mama ECards: a cross-platform digital gifting app where you design personalized bouquets for actual friends and family, delivered as beautiful notifications and widgets to their device.</p>
+  </div>
+ 
+  <hr class="divider" />
+ 
+  <!-- CALLOUT -->
+  <div class="callout">
+    <p>The game exists for the single play session and disappears from the player's mind once it's finished — there's no lasting impact or incentive to share it. The core mechanic is strong. The emotional stakes are missing.</p>
+  </div>
+ 
+  <!-- PROBLEM -->
+  <div class="content-section">
+    <h2>The Problem</h2>
+    <p>The original game had real strengths: low-stress cozy vibes, quick play sessions, and a satisfying creation loop that resonated with anyone who grew up on early 2000s Flash games. But it had structural weaknesses that no amount of polish would fix.</p>
+ 
+    <h3>What wasn't working</h3>
+    <div class="feature-grid">
+      <div class="feature-card">
+        <div class="feature-label">No Retention</div>
+        <p>No replay value once the novelty wore off. The stat-matching loop is fun once — not twenty times.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-label">No Shareability</div>
+        <p>Nothing to show anyone. There's no output worth screenshotting, no moment worth posting.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-label">No Emotional Stakes</div>
+        <p>You're arranging flowers for generic NPCs. The creation is pretty; the recipient doesn't exist.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-label">No Social Loop</div>
+        <p>Entirely single-player. No virality, no network effects, no reason to bring anyone else in.</p>
+      </div>
+    </div>
+ 
+    <p>The core problem wasn't the game mechanics — it was that the product had no answer to "what do I do with this?" after creation. Great games give you something to show off, talk about, or return to. Flower Mama gave you a letter grade and a fresh order.</p>
+  </div>
+ 
+  <!-- APPROACH -->
+  <div class="content-section">
+    <h2>My Approach & Key Decisions</h2>
+ 
+    <h3>Decision 1 — Reframe the product category</h3>
+    <p>Rather than thinking about this as a game that needs more content, I reframed it as a gifting product that uses game mechanics to make creation delightful. This shift unlocked the entire redesign: retention comes from real relationships, not leaderboards; sharing happens naturally when the output means something to someone.</p>
+    <p>The new positioning: <em>a cross-platform digital bouquet creator where you design personalized flower arrangements for real friends, delivered as thoughtful notifications and widgets to their device.</em></p>
+ 
+    <h3>Decision 2 — Preserve both audiences with two game modes</h3>
+    <p>I didn't want to abandon the original audience — cozy gamers who love the stat-matching mechanic. So rather than replacing Challenge Mode with Creative Mode, I built a case for both, each serving a distinct purpose in the retention loop.</p>
+    <div class="feature-grid">
+      <div class="feature-card">
+        <div class="feature-label">Creative Mode</div>
+        <p>Freeform, no stat requirements. The core emotional use case — make something beautiful for someone you love.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-label">Challenge Mode</div>
+        <p>Daily stat-based challenges with friend leaderboards. The replayability and skill progression layer.</p>
+      </div>
+    </div>
+ 
+    <h3>Decision 3 — Design the viral loop into the product, not the marketing</h3>
+    <p>Shareability can't be bolted on after launch. I identified three natural moments where users would want to share organically, then designed the product to make each one frictionless: the bouquet creation screenshot (branded, one-tap shareable), the receiving notification (polished enough to screenshot naturally), and the challenge leaderboard result (accomplishment worth posting).</p>
+    <p>The deeper viral mechanic: every non-user recipient gets a beautiful email or SMS with the bouquet — and a CTA to download and send one back. The sender recruits the recipient simply by using the product.</p>
+ 
+    <h3>Decision 4 — Never paywall the core value</h3>
+    <p>The product only works if people can send bouquets freely. Paywalling sends would kill the social loop before it starts — a recipient who can't send back has no reason to download. I designed the monetization model around customization and power-user tools (premium flowers, custom uploads, seasonal packs), never around the act of sending itself.</p>
+  </div>
+ 
+  <hr class="divider" />
+ 
+  <!-- USER JOURNEYS -->
+  <div class="content-section">
+    <h2>User Journeys</h2>
+    <p>The most important design insight in this project came from mapping two personas simultaneously — the sender and the recipient — and realizing the product only works if both journeys feel rewarding. A beautiful sending experience means nothing if the receiving experience is underwhelming, and vice versa.</p>
+ 
+    <div class="persona-grid">
+      <div class="persona-card">
+        <div class="persona-name">Sarah</div>
+        <div class="persona-role">Sender · First-Time User</div>
+        <ul class="persona-journey">
+          <li>Sees a bouquet being received on TikTok, clicks link</li>
+          <li>Completes 90-second interactive tutorial</li>
+          <li>Picks yellow vase, sunflowers, adds a photo from last summer</li>
+          <li>Schedules for 8am on Emma's birthday</li>
+          <li>Gets notification: "Emma opened your bouquet!"</li>
+          <li>Sees Daily Challenge notification — comes back to play again</li>
+        </ul>
+        <p class="persona-emotion">Curious → Delighted → Focused → Proud → Anticipation → Joy → Motivated to return</p>
+      </div>
+      <div class="persona-card">
+        <div class="persona-name">Emma</div>
+        <div class="persona-role">Recipient · Non-User</div>
+        <ul class="persona-journey">
+          <li>Wakes up on birthday, sees push notification</li>
+          <li>Opens beautiful SMS with bouquet image and message</li>
+          <li>Smiles, screenshots it to save</li>
+          <li>Sees "Send Sarah flowers back — Download Flower Mama"</li>
+          <li>Downloads, completes tutorial, sends thank-you bouquet</li>
+        </ul>
+        <p class="persona-emotion">Sleepy → Surprised → Touched → Grateful → Curious → Creative → Proud</p>
+      </div>
+    </div>
+ 
+    <p>The Emma journey is the most important one from a growth perspective — she was never looking for this product, but the receiving experience is compelling enough to convert her into a sender. Every Sarah brings at least one potential Emma.</p>
+  </div>
+ 
+  <!-- TECHNICAL -->
+  <div class="content-section">
+    <h2>Technical Architecture</h2>
+    <p>One of my goals with this redesign was to demonstrate that I can think across the full product stack — not just features and flows, but the engineering decisions that make those features possible. Three challenges stood out as technically complex enough to warrant explicit solutions.</p>
+ 
+    <h3>Challenge 1 — Cross-platform widget rendering</h3>
+    <p>A bouquet needs to look consistent whether it appears as an iOS widget, an Android widget, or a desktop notification — three different rendering engines with different size constraints. My solution: represent every bouquet as a JSON structure (vase, flowers, card, positions, rotations), then use server-side rendering to generate a static PNG optimized per platform. Rendered images are cached in S3 to avoid regeneration on each view.</p>
+ 
+    <h3>Challenge 2 — Photo integration & moderation</h3>
+    <p>Users can add personal photos to their cards — pet photos, shared memories, inside jokes. This requires fast image processing, content moderation, and efficient storage. The pipeline: client-side compression before upload → direct S3 upload via pre-signed URL → AWS Lambda triggers Rekognition for moderation → clean images get filtered and thumbnailed, flagged content goes to manual review within 24 hours. Photos are end-to-end encrypted and auto-deleted from server after 90 days.</p>
+ 
+    <h3>Challenge 3 — Notification delivery for non-users</h3>
+    <p>The viral loop depends on non-users receiving beautiful bouquets. The decision tree: registered users with the app installed get a push notification via FCM/APNs. Registered users without the app get a rich HTML email with the bouquet image. Non-users get an SMS with a link to a no-login web page displaying the bouquet — plus a CTA to download and send back.</p>
+ 
+    <h3>Recommended stack</h3>
+    <div class="tech-grid">
+      <span class="tech-tag">React Native + Expo</span>
+      <span class="tech-tag">React (Web/PWA)</span>
+      <span class="tech-tag">Node.js + Express</span>
+      <span class="tech-tag">PostgreSQL</span>
+      <span class="tech-tag">AWS S3 + CloudFront</span>
+      <span class="tech-tag">AWS Lambda</span>
+      <span class="tech-tag">AWS Rekognition</span>
+      <span class="tech-tag">FCM / APNs</span>
+      <span class="tech-tag">WidgetKit (iOS)</span>
+      <span class="tech-tag">Jetpack Glance (Android)</span>
+    </div>
+  </div>
+ 
+  <hr class="divider" />
+ 
+  <!-- MARKETING -->
+  <div class="content-section">
+    <h2>Go-to-Market Strategy</h2>
+    <p>The launch strategy — "Send Love" — leans into the product's native strengths: it's visual, emotional, and personal. The content practically makes itself.</p>
+ 
+    <h3>Pre-launch (2 weeks out)</h3>
+    <ul class="content-list">
+      <li>Teaser campaign on TikTok and Instagram — nostalgia angle ("remember Flash games?") alongside relationship content ("look what my boyfriend sent me")</li>
+      <li>Beta recruitment via r/IndieGaming and r/CozyGames targeting 200 users; incentive is an exclusive "OG Gardener" badge and early flower access</li>
+      <li>Seed 10 relationship and college-life micro-influencers with scripted scenarios: long-distance couples, friends at different schools, parents and kids</li>
+    </ul>
+ 
+    <h3>Viral mechanics built into the product</h3>
+    <ul class="content-list">
+      <li><strong>Bouquet screenshot:</strong> auto-generated branded image, one-tap share to Stories or Twitter</li>
+      <li><strong>Receiving notification:</strong> polished enough that screenshots happen naturally — "look what Alex sent me"</li>
+      <li><strong>Challenge leaderboard:</strong> shareable achievement card for weekly top ranks</li>
+      <li><strong>Invitation incentives:</strong> both sender and new user unlock premium flowers; milestone reward at 5 invites</li>
+    </ul>
+ 
+    <h3>Monetization model</h3>
+    <p>Free forever for sending. Revenue from power users who want more creative tools.</p>
+    <div class="feature-grid">
+      <div class="feature-card">
+        <div class="feature-label">Free Tier</div>
+        <p>Unlimited bouquet sending, basic flower/vase/card selection, all social features.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-label">Flower Mama Pro — $2.99/mo</div>
+        <p>100+ exclusive flowers, custom flower uploads, unlimited photos, advanced filters, early seasonal access.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-label">Seasonal Packs — $0.99</div>
+        <p>Valentine's, Mother's Day, Halloween collections — drives re-engagement around key dates.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-label">Physical Delivery — $25+</div>
+        <p>Post-launch: partner with a florist API to convert digital bouquets into real flower delivery.</p>
+      </div>
+    </div>
+  </div>
+ 
+  <!-- PRIORITIZATION -->
+  <div class="content-section">
+    <h2>What I'd Prioritize & Why</h2>
+    <p>If I were taking this to an actual build team, here's where I'd focus first — and what I'd deliberately leave for later.</p>
+ 
+    <div style="margin-top: 1.5rem;">
+      <div class="insight-strip">
+        <div class="insight-number">1</div>
+        <div class="insight-text"><strong>The receiving experience before anything else.</strong> The viral loop lives or dies here. If Emma's SMS looks bad, she doesn't download. All engineering effort in V1 should be concentrated on making the non-user receive experience polished and emotionally resonant.</div>
+      </div>
+      <div class="insight-strip">
+        <div class="insight-number">2</div>
+        <div class="insight-text"><strong>Creative Mode before Challenge Mode.</strong> The emotional use case is the core value prop and the reason people share the product. Challenge Mode is retention — important, but secondary to acquiring users in the first place.</div>
+      </div>
+      <div class="insight-strip">
+        <div class="insight-number">3</div>
+        <div class="insight-text"><strong>Photo integration as a V1 feature, not a nice-to-have.</strong> The personal photo on the card is what makes this feel different from a generic e-card. Without it, the product is Hallmark with flowers. With it, it's a memory.</div>
+      </div>
+      <div class="insight-strip">
+        <div class="insight-number">4</div>
+        <div class="insight-text"><strong>AR, voice notes, group bouquets — post-launch.</strong> These are genuinely exciting but add engineering complexity before product-market fit is established. Ship the core loop first, validate that people send and that recipients convert, then layer in delight features.</div>
+      </div>
+    </div>
+  </div>
+ 
+  <!-- OUTCOMES -->
+  <div class="content-section">
+    <h2>Reflection & Takeaways</h2>
+    <p>This project was an exercise in taking a working prototype and asking a harder question than "how do we make this better?" The more useful question turned out to be "what does this product actually want to be?" — and the answer required changing the product category, not just the feature list.</p>
+    <ul class="content-list">
+      <li>Reframing from "game" to "gifting product" unlocked the entire design — retention, virality, and monetization all followed naturally from that one positioning shift</li>
+      <li>Mapping two user journeys simultaneously (sender and recipient) revealed that the non-user receiving experience was the most critical surface in the product, even though it's the one a solo developer would build last</li>
+      <li>The "never paywall the core value" principle was a product values decision as much as a business one — it defines what the product stands for and shapes every monetization decision downstream</li>
+      <li>Writing out the technical architecture forced me to identify where the engineering complexity actually lives (widget rendering, photo moderation) versus where I assumed it would be</li>
+    </ul>
+  </div>
+ 
+  <!-- LINKS -->
+  <div class="content-section">
+    <h2>Links</h2>
+    <div style="display:flex; gap:0.75rem; flex-wrap:wrap; margin-top:0.5rem;">
+      <a href="https://amoriem-labs.itch.io/flower-mama" target="_blank" style="display:inline-block; padding:0.65rem 1.5rem; border-radius:100px; background:var(--terracotta); color:var(--cream); font-family:var(--sans); font-size:0.88rem; font-weight:500; text-decoration:none; transition:background 0.2s;" onmouseover="this.style.background='#b8522a'" onmouseout="this.style.background='#D36135'">Play the Original on itch.io</a>
+    </div>
+  </div>
+ 
+  <!-- PREV / NEXT NAVIGATION -->
+  <nav class="project-nav" aria-label="Project navigation">
+    <a href="#">
+      <span class="nav-dir">← Previous</span>
+      <span class="nav-title">Previous Project</span>
+    </a>
+    <a href="#" class="next">
+      <span class="nav-dir">Next →</span>
+      <span class="nav-title">Next Project</span>
+    </a>
+  </nav>
+ 
+</div><!-- end project-body -->
+ 
+<footer>
+  <p>© 2026 Morgan Go · Yale University · New Haven, CT</p>
+</footer>
+ 
+</body>
+</html>

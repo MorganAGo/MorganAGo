@@ -58,7 +58,6 @@
       overflow: hidden;
     }
  
-    /* ── LANTERN PNG ── */
     .lanterns-png {
       position: absolute; top: 0; left: 0;
       width: 58%; pointer-events: none; z-index: 1;
@@ -86,7 +85,6 @@
     .about {
       background: var(--dark-green); padding: 5rem 6vw;
       display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start;
-      /* Allow expanded skill bubbles to overflow the section */
       overflow: visible;
       position: relative;
       z-index: 1;
@@ -102,78 +100,40 @@
  
     /* ─ EXPANDING SKILL BUBBLES ─ */
     .skill-bubbles {
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-      align-items: flex-start;
-      padding-top: 0.5rem;
-      /* Critical: allow children to overflow and stack above siblings */
-      overflow: visible;
-      position: relative;
+      display: flex; flex-direction: column; gap: 1rem;
+      align-items: flex-start; padding-top: 0.5rem;
+      overflow: visible; position: relative;
     }
     .skill-bubbles .skill-item:nth-child(even) { align-self: flex-end; }
- 
-    .skill-item {
-      position: relative;
-      /* Each item creates its own stacking context on hover */
-    }
- 
-    /* Lift hovered item above siblings */
-    .skill-item:hover {
-      z-index: 50;
-    }
- 
-    /* The visible pill button */
+    .skill-item { position: relative; }
+    .skill-item:hover { z-index: 50; }
     .skill-item .bubble {
       background: var(--terracotta); color: var(--cream);
       font-family: var(--sans); font-size: 0.9rem; font-weight: 500;
       padding: 0.85rem 2.4rem; border-radius: 100px;
-      cursor: default;
-      transition: background 0.2s, border-radius 0.3s, padding 0.3s;
-      display: block;
-      position: relative; z-index: 2;
-      user-select: none;
-      white-space: nowrap;
+      cursor: default; transition: background 0.2s, border-radius 0.3s, padding 0.3s;
+      display: block; position: relative; z-index: 2;
+      user-select: none; white-space: nowrap;
     }
- 
-    /* Expanded card that drops BELOW the pill */
     .skill-item .skill-expand {
-      position: absolute;
-      top: 100%; /* sits directly below the bubble */
-      left: 0;
-      background: var(--terra-dark);
-      border-radius: 0 24px 24px 24px;
-      padding: 1rem 1.5rem 1.2rem;
-      min-width: 220px;
-      z-index: 10;
-      opacity: 0;
-      pointer-events: none;
+      position: absolute; top: 100%; left: 0;
+      background: var(--terra-dark); border-radius: 0 24px 24px 24px;
+      padding: 1rem 1.5rem 1.2rem; min-width: 220px; z-index: 10;
+      opacity: 0; pointer-events: none;
       transform: translateY(-6px) scale(0.97);
       transition: opacity 0.25s, transform 0.25s;
-      /* Ensure it floats above everything */
       box-shadow: 0 8px 32px rgba(0,0,0,0.35);
     }
- 
-    /* For even items (right-aligned), anchor expand to the right */
     .skill-bubbles .skill-item:nth-child(even) .skill-expand {
-      left: auto;
-      right: 0;
-      border-radius: 24px 0 24px 24px;
+      left: auto; right: 0; border-radius: 24px 0 24px 24px;
     }
- 
     .skill-item:hover .skill-expand {
-      opacity: 1;
-      pointer-events: auto;
-      transform: translateY(0) scale(1);
+      opacity: 1; pointer-events: auto; transform: translateY(0) scale(1);
     }
     .skill-item:hover .bubble {
-      background: var(--terra-dark);
-      border-radius: 100px 100px 0 0;
+      background: var(--terra-dark); border-radius: 100px 100px 0 0;
     }
- 
-    .skill-expand .skill-tags {
-      display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 0.25rem;
-    }
+    .skill-expand .skill-tags { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 0.25rem; }
     .skill-expand .skill-tag {
       font-family: var(--sans); font-size: 0.75rem; font-weight: 500;
       padding: 0.25rem 0.75rem; border-radius: 100px;
@@ -187,11 +147,8 @@
       flex-wrap: wrap; gap: 1rem; margin-bottom: 2rem;
     }
     .projects h2 {
-      font-family: var(--serif); font-size: clamp(2rem, 4vw, 3rem);
-      color: var(--maroon);
+      font-family: var(--serif); font-size: clamp(2rem, 4vw, 3rem); color: var(--maroon);
     }
- 
-    /* Project filter pills */
     .project-filter { display: flex; gap: 0.6rem; flex-wrap: wrap; }
     .proj-filter-btn {
       padding: 0.45rem 1.2rem; border-radius: 100px;
@@ -200,25 +157,77 @@
       background: transparent; color: var(--terracotta);
       transition: background 0.2s, color 0.2s;
     }
-    .proj-filter-btn:hover,
-    .proj-filter-btn.active {
+    .proj-filter-btn:hover, .proj-filter-btn.active {
       background: var(--terracotta); color: var(--cream);
     }
- 
+
+    /* ── FEATURED SECTION ── */
+    .featured-label {
+      display: flex; align-items: center; gap: 0.75rem;
+      margin-bottom: 1.25rem; margin-top: 0.25rem;
+    }
+    .featured-label span {
+      font-family: var(--sans); font-size: 0.72rem; font-weight: 500;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--terracotta);
+    }
+    .featured-label::after {
+      content: ''; flex: 1; height: 1px; background: var(--cream-dark);
+    }
+
+    /* Featured grid: 3 cols, 2 rows */
+    .projects-featured-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+      margin-bottom: 1.25rem;
+    }
+
+    /* Featured cards are slightly taller / more prominent */
+    .project-card.featured {
+      background: var(--dark-green);
+      border: 2px solid transparent;
+      transition: transform 0.2s, background 0.2s, border-color 0.2s;
+    }
+    .project-card.featured:hover {
+      transform: translateY(-4px);
+      background: var(--terracotta);
+      border-color: transparent;
+    }
+
+    /* Divider between featured and rest */
+    .more-projects-label {
+      display: flex; align-items: center; gap: 0.75rem;
+      margin-bottom: 1.25rem; margin-top: 0.5rem;
+    }
+    .more-projects-label span {
+      font-family: var(--sans); font-size: 0.72rem; font-weight: 500;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      color: rgba(45,8,10,0.4);
+      white-space: nowrap;
+    }
+    .more-projects-label::after {
+      content: ''; flex: 1; height: 1px; background: var(--cream-dark);
+    }
+
+    /* Rest of projects grid */
     .projects-grid {
       display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.25rem;
     }
- 
     .project-card.hidden { display: none; }
- 
     .project-card {
-      background: var(--terracotta); border-radius: 28px;
+      background: #384D48; border-radius: 28px;
       padding: 1.75rem 1.5rem; display: flex; flex-direction: column;
       text-decoration: none; color: inherit;
       transition: transform 0.2s, background 0.2s;
       position: relative;
     }
-    .project-card:hover { transform: translateY(-4px); background: var(--terra-dark); }
+    .project-card:hover { transform: translateY(-4px); background: var(--terracotta); }
+ 
+    .project-card.product-card {
+      background: #384D48;
+    }
+    .project-card.product-card:hover { background: var(--terracotta); }
  
     .project-category-badge {
       position: absolute; top: 1.1rem; right: 1.1rem;
@@ -227,7 +236,6 @@
       padding: 0.2rem 0.65rem; border-radius: 100px;
       background: rgba(255,255,255,0.22); color: var(--cream);
     }
- 
     .project-meta {
       font-family: var(--sans); font-size: 0.73rem; font-weight: 500;
       letter-spacing: 0.05em; color: rgba(252,245,199,0.65);
@@ -245,6 +253,11 @@
     .stack-chip {
       font-size: 0.7rem; padding: 0.2rem 0.65rem;
       background: rgba(255,255,255,0.18); border-radius: 100px; color: var(--cream);
+    }
+    .case-study-cta {
+      font-family: var(--sans); font-size: 0.78rem; font-weight: 500;
+      color: var(--teal-light); margin-top: auto; padding-top: 0.75rem;
+      letter-spacing: 0.03em;
     }
  
     /* ── EXPERIENCE ── */
@@ -266,8 +279,7 @@
       padding: 0.45rem 1.2rem; border-radius: 100px;
       font-size: 0.8rem; font-weight: 500; font-family: var(--sans);
       cursor: pointer; border: none;
-      background: var(--teal); color: var(--cream);
-      transition: background 0.2s;
+      background: var(--teal); color: var(--cream); transition: background 0.2s;
     }
     .filter-btn:hover, .filter-btn.active { background: var(--teal-light); }
     .exp-list { display: flex; flex-direction: column; }
@@ -319,6 +331,11 @@
       .lanterns-png { width: 100%; }
       .projects-header { flex-direction: column; align-items: flex-start; }
       .skill-item .skill-expand { min-width: 180px; }
+      .projects-featured-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 900px) {
+      .projects-featured-grid { grid-template-columns: repeat(2, 1fr); }
     }
   </style>
 </head>
@@ -336,18 +353,15 @@
  
 <!-- HERO -->
 <section class="hero">
- 
-  <!-- PNG lantern graphic — place lantern_graphic.png in the same folder as this HTML file -->
   <img src="assets/images/lantern_graphic.png" class="lanterns-png" alt="" />
- 
   <div class="hero-photo-wrap">
     <img src="assets/images/headshot.jpg" alt="Morgan Go" />
   </div>
- 
   <div class="hero-text">
     <h1>Morgan Go</h1>
-    <p>I'm interested in the space where computer science and psychology overlap, especially when technology is used creatively and thoughtfully. I care about good design, love presenting products, and I'm looking forward to joining a creative, forward-thinking group. Welcome! :)</p>
-    <p>Currently working at Harman Samsung as a Corporate Communications Intern and Shoreline Arts Alliance as an Arts Programming, Curation, and Marketing Intern.</p>
+    <p>I build strategies, systems, and products that help organizations better understand and serve their communities. Welcome! :)</p>
+    <p>My work spans product strategy, communications, workflow automation,
+consumer research, and community-focused design. I'm currently working at HARMAN Samsung as a Corporate Communications Intern and Shoreline Arts Alliance as an Arts Programming, Curation, and Marketing Intern.</p>
   </div>
 </section>
  
@@ -355,85 +369,62 @@
 <section class="about" id="about">
   <div class="about-left">
     <h2>Why Morgan?</h2>
-    <p>I'm studying Computer Science (B.S) and Psychology (B.A) at Yale University, Class of 2028. I am interested in AI Ethics and the history behind technology, focusing on the social conditions that allow technology to develop and thrive.</p>
-    <p>Beyond coursework, I'm involved in Amoriem Labs, Yale's only game development group, as an artist and programmer. I also work at Beinecke Library, where I practice photography, edit videos, and research cool archives!</p>
+    <p>I'm studying Computer Science (B.S), Psychology (B.A), and Critical Computing at Yale University, Class of 2028. I am interested in AI Ethics and the history behind technology, focusing on the social conditions that allow technology to develop and thrive.</p>
+    <p>Across internships and independent projects, I've worked on everything from customer research and communication strategy to workflow automation serving hundreds of users more effectively on less time.</p>
   </div>
- 
   <div class="skill-bubbles">
- 
     <div class="skill-item">
       <span class="bubble">Programming</span>
       <div class="skill-expand">
         <div class="skill-tags">
-          <span class="skill-tag">Java</span>
-          <span class="skill-tag">JavaScript</span>
-          <span class="skill-tag">HTML / CSS</span>
-          <span class="skill-tag">Python</span>
-          <span class="skill-tag">C</span>
-          <span class="skill-tag">C++</span>
-          <span class="skill-tag">SQL</span>
-          <span class="skill-tag">R</span>
-          <span class="skill-tag">Unix/Linux</span>
-          <span class="skill-tag">Racket</span>
+          <span class="skill-tag">Java</span><span class="skill-tag">JavaScript</span>
+          <span class="skill-tag">HTML / CSS</span><span class="skill-tag">Python</span>
+          <span class="skill-tag">C</span><span class="skill-tag">C++</span>
+          <span class="skill-tag">SQL</span><span class="skill-tag">R</span>
+          <span class="skill-tag">Unix/Linux</span><span class="skill-tag">Racket</span>
         </div>
       </div>
     </div>
- 
-      <div class="skill-item">
+    <div class="skill-item">
       <span class="bubble">Technical Skills</span>
       <div class="skill-expand">
         <div class="skill-tags">
-          <span class="skill-tag">Full-Stack Development</span>
-          <span class="skill-tag">Data Analytics</span>
-          <span class="skill-tag">Automation</span>
-          <span class="skill-tag">API Integration</span>
-          <span class="skill-tag">Database Management</span>
-          <span class="skill-tag">Community Management</span>
+          <span class="skill-tag">Full-Stack Development</span><span class="skill-tag">Data Analytics</span>
+          <span class="skill-tag">Automation</span><span class="skill-tag">API Integration</span>
+          <span class="skill-tag">Database Management</span><span class="skill-tag">Community Management</span>
           <span class="skill-tag">Social Media Strategy</span>
         </div>
       </div>
     </div>
- 
     <div class="skill-item">
       <span class="bubble">Design and Media</span>
       <div class="skill-expand">
         <div class="skill-tags">
-          <span class="skill-tag">Photoshop</span>
-          <span class="skill-tag">Premiere Pro</span>
-          <span class="skill-tag">Illustrator</span>
-          <span class="skill-tag">Lightroom</span>
-          <span class="skill-tag">Canva</span>
-          <span class="skill-tag">Procreate</span>
+          <span class="skill-tag">Photoshop</span><span class="skill-tag">Premiere Pro</span>
+          <span class="skill-tag">Illustrator</span><span class="skill-tag">Lightroom</span>
+          <span class="skill-tag">Canva</span><span class="skill-tag">Procreate</span>
         </div>
       </div>
     </div>
- 
     <div class="skill-item">
       <span class="bubble">Tools</span>
       <div class="skill-expand">
         <div class="skill-tags">
-          <span class="skill-tag">Airtable</span>
-          <span class="skill-tag">Retool</span>
-          <span class="skill-tag">Google Sheets</span>
-          <span class="skill-tag">Excel</span>
-          <span class="skill-tag">Git</span>
-          <span class="skill-tag">Google Suite</span>
+          <span class="skill-tag">Airtable</span><span class="skill-tag">Retool</span>
+          <span class="skill-tag">Google Sheets</span><span class="skill-tag">Excel</span>
+          <span class="skill-tag">Git</span><span class="skill-tag">Google Suite</span>
         </div>
       </div>
     </div>
- 
     <div class="skill-item">
       <span class="bubble">AI &amp; Ethics</span>
       <div class="skill-expand">
         <div class="skill-tags">
-          <span class="skill-tag">Policy Research</span>
-          <span class="skill-tag">AI Frameworks</span>
-          <span class="skill-tag">User Autonomy</span>
-          <span class="skill-tag">Digital Ethics</span>
+          <span class="skill-tag">Policy Research</span><span class="skill-tag">AI Frameworks</span>
+          <span class="skill-tag">User Autonomy</span><span class="skill-tag">Digital Ethics</span>
         </div>
       </div>
     </div>
- 
   </div>
 </section>
  
@@ -443,36 +434,121 @@
     <h2>Work and Projects</h2>
     <div class="project-filter">
       <button class="proj-filter-btn active" data-filter="all">All</button>
+      <button class="proj-filter-btn" data-filter="product">Product Strategy</button>
       <button class="proj-filter-btn" data-filter="software">Software Development</button>
-      <button class="proj-filter-btn" data-filter="design">UI/UX Design</button>
       <button class="proj-filter-btn" data-filter="marketingbranding">Marketing and Branding</button>
       <button class="proj-filter-btn" data-filter="graphicdesign">Graphic Design</button>
     </div>
   </div>
- 
-  <div class="projects-grid">
- 
-    <a class="project-card" href="#" data-category="software">
+
+  <!-- ── FEATURED ROW ── -->
+  <div class="featured-label">
+    <span>Featured</span>
+  </div>
+  <div class="projects-featured-grid" id="featured-grid">
+
+    <a class="project-card featured product-card" href="projects/flower-mama-case-study.html" data-category="product">
+      <span class="project-category-badge">Product Strategy</span>
+      <div class="project-meta">Product Redesign · Amoriem Labs</div>
+      <h3>Flower Mama — Product Redesign</h3>
+      <p>A full product redesign of a 2-day game jam prototype. Reimagined as a cross-platform digital gifting app with viral social mechanics, dual game modes, and a freemium monetization model.</p>
+      <div class="project-stack">
+        <span class="stack-chip">Product Vision</span>
+        <span class="stack-chip">UX Design</span>
+        <span class="stack-chip">Go-to-Market</span>
+      </div>
+      <div class="case-study-cta">View Case Study →</div>
+    </a>
+
+    <a class="project-card featured product-card" href="projects/beats-research-case-study.html" data-category="product">
+      <span class="project-category-badge">Product Strategy</span>
+      <div class="project-meta">Consumer Research · Extern, Beats by Dre</div>
+      <h3>Beats by Dre — Consumer Research</h3>
+      <p>A field study uncovering why shoppers choose or walk away from Beats at the point of sale. Includes dual-audience interviews, thematic analysis, and four strategic recommendations.</p>
+      <div class="project-stack">
+        <span class="stack-chip">User Research</span>
+        <span class="stack-chip">Thematic Analysis</span>
+        <span class="stack-chip">Product Strategy</span>
+      </div>
+      <div class="case-study-cta">View Case Study →</div>
+    </a>
+
+    <a class="project-card featured" href="#" data-category="software">
       <span class="project-category-badge">Software</span>
-      <div class="project-meta">Full-Stack Development · ElevatEd School</div>
-      <h3>Manager and Employee Dashboard</h3>
-      <p>A functioning dashboard built in ReTool tracking company revenue with graphs and visualizations, along with employee dashboards to track personal work quality and a predictive dashboard for incoming workload.</p>
+      <div class="project-meta">Full-Stack Development · Shoreline Arts Alliance</div>
+      <h3>Competition Platform Automation</h3>
+      <p>Built an automated submission management system using JavaScript and Google Sheets to streamline a multi-stage art competition. Reduced a process that required up to 7 days of manual work while supporting 900+ submissions at scale.</p>
       <div class="project-stack">
         <span class="stack-chip">JavaScript</span>
-        <span class="stack-chip">SQL</span>
-        <span class="stack-chip">Python</span>
+        <span class="stack-chip">Google Apps Script</span>
+        <span class="stack-chip">Automation</span>
       </div>
     </a>
- 
+
+    <a class="project-card featured" href="#" data-category="marketingbranding">
+      <span class="project-category-badge">Analytics</span>
+      <div class="project-meta">Full-Stack Development · HARMAN Samsung</div>
+      <h3>External Communications Dashboard</h3>
+      <p>Built a Google Sheets dashboard consolidating data from 8 channels across 2 websites and 6 social platforms for cross-platform trend visualization and campaign performance analysis. </p>
+      <div class="project-stack">
+        <span class="stack-chip">Data Analytics</span>
+        <span class="stack-chip">Google Sheets</span>
+        <span class="stack-chip">Automation</span>
+      </div>
+    </a>
+
+    <a class="project-card featured product-card" href="projects/deviantart-case-study.html" data-category="product">
+      <span class="project-category-badge">Product Strategy</span>
+      <div class="project-meta">Product Teardown · Personal</div>
+      <h3>DeviantArt Product Teardown</h3>
+      <p>An analysis of DeviantArt through a social neuroscience lens examining ingroup dynamics, reward processing, and social exclusion, along with actionable UX recommendations to improve the user experience.</p>
+      <div class="project-stack">
+        <span class="stack-chip">Product Analysis</span>
+        <span class="stack-chip">Social Neuroscience</span>
+        <span class="stack-chip">UX Research</span>
+      </div>
+      <div class="case-study-cta">View Case Study →</div>
+    </a>
+
+    <a class="project-card featured" href="#" data-category="marketingbranding">
+      <span class="project-category-badge">Branding</span>
+      <div class="project-meta">Communications · HARMAN Samsung</div>
+      <h3>National Intern Day Campaign</h3>
+      <p>Developed and executed an expanded National Intern Day communications campaign, independently creating and editing 10 videos for internal and external audiences across Instagram and LinkedIn, driving a 300% increase in engagement rate compared with the previous year's rollout. </p>
+      <div class="project-stack">
+        <span class="stack-chip">Content Creation</span>
+        <span class="stack-chip">Communications</span>
+      </div>
+    </a>
+
+  </div>
+
+  <!-- ── MORE PROJECTS ── -->
+  <div class="more-projects-label" id="more-label">
+    <span>More Projects</span>
+  </div>
+  <div class="projects-grid" id="main-grid">
+
+    <a class="project-card" href="#" href="#" data-category="graphicdesign">
+      <span class="project-category-badge">Art</span>
+      <div class="project-meta">Digital Artist · Amoriem Labs &amp; Personal</div>
+      <h3>Art Projects</h3>
+      <p>Character concept sketches and background rendering for the video game Encore!, alongside personal illustrations and digital artwork exploring character design and visual storytelling.</p>
+      <div class="project-stack">
+        <span class="stack-chip">Procreate</span>
+        <span class="stack-chip">Photoshop</span>
+        <span class="stack-chip">Illustrator</span>
+        <span class="stack-chip">Character Design</span>
+      </div>
+    </a>
+
     <a class="project-card" href="#" data-category="software">
       <span class="project-category-badge">Software</span>
       <div class="project-meta">Full-Stack Development · ElevatEd School</div>
       <h3>Season of Ink Database</h3>
       <p>A database in Airtable organizing competition submissions while automating confirmation emails and assigning submissions to different staff members.</p>
       <div class="project-stack">
-        <span class="stack-chip">Zapier Automations</span>
-        <span class="stack-chip">Database Design</span>
-        <span class="stack-chip">JavaScript</span>
+        <span class="stack-chip">Zapier Automations</span><span class="stack-chip">Database Design</span><span class="stack-chip">JavaScript</span>
       </div>
     </a>
  
@@ -482,31 +558,7 @@
       <h3>Automated Schedule-to-Payroll System</h3>
       <p>An automated Google Sheet that converts a schedule of artist performances into a payroll accurate to hours performed, reducing manual logging time by 75%.</p>
       <div class="project-stack">
-        <span class="stack-chip">JavaScript</span>
-        <span class="stack-chip">Google Apps Script</span>
-      </div>
-    </a>
- 
-    <a class="project-card" href="#" data-category="design">
-      <span class="project-category-badge">UI/UX</span>
-      <div class="project-meta">Web Design · TuneFoolery</div>
-      <h3>TuneFoolery Website</h3>
-      <p>Designed and developed the web presence for TuneFoolery Music, applying user-centered design principles to create an engaging platform experience.</p>
-      <div class="project-stack">
-        <span class="stack-chip">HTML/CSS</span>
-        <span class="stack-chip">UX Design</span>
-        <span class="stack-chip">Web Dev</span>
-      </div>
-    </a>
- 
-    <a class="project-card" href="#" data-category="design">
-      <span class="project-category-badge">UI/UX</span>
-      <div class="project-meta">UI/UX Design · ElevatEd School</div>
-      <h3>Edit My Essay Form and Emails</h3>
-      <p>Designed and implemented a submission form and emails ensuring smooth customer experiences and understanding.</p>
-      <div class="project-stack">
-        <span class="stack-chip">JavaScript</span>
-        <span class="stack-chip">HTML/CSS</span>
+        <span class="stack-chip">JavaScript</span><span class="stack-chip">Google Apps Script</span>
       </div>
     </a>
  
@@ -516,83 +568,10 @@
       <h3>Instagram and Facebook Posts</h3>
       <p>Curated and managed posts for the Beinecke Library Instagram and Facebook Page to engage users. Includes researching archives, shooting footage, and editing videos.</p>
       <div class="project-stack">
-        <span class="stack-chip">Research</span>
-        <span class="stack-chip">Premiere Pro</span>
-        <span class="stack-chip">Social Media</span>
-      </div>
-    </a>
- 
-    <a class="project-card" href="#" data-category="marketingbranding">
-      <span class="project-category-badge">Branding</span>
-      <div class="project-meta">Branding · Amoriem Labs</div>
-      <h3>Instagram and LinkedIn Posts</h3>
-      <p>Curated and managed posts for Amoriem Labs to promote finished games and increase club engagement. Includes documenting events, creating graphics, and building a posting schedule.</p>
-      <div class="project-stack">
-        <span class="stack-chip">Photoshop</span>
-        <span class="stack-chip">Premiere Pro</span>
-        <span class="stack-chip">Social Media</span>
-      </div>
-    </a>
- 
-    <a class="project-card" href="#" data-category="marketingbranding">
-      <span class="project-category-badge">Marketing</span>
-      <div class="project-meta">Marketing Research · Extern, Beats By Dre</div>
-      <h3>Marketing Insight Presentation</h3>
-      <p>Presented actionable insights to Beats By Dre based on personally collected data from in-store interviews. Includes customer maps, thematic analysis, and insight voice.</p>
-      <div class="project-stack">
-        <span class="stack-chip">Data Collection</span>
-        <span class="stack-chip">Marketing</span>
+        <span class="stack-chip">Research</span><span class="stack-chip">Premiere Pro</span><span class="stack-chip">Social Media</span>
       </div>
     </a>
 
-    <a class="project-card" href="#" data-category="graphicdesign">
-      <span class="project-category-badge">Graphic Design</span>
-      <div class="project-meta">Digital Artist · Amoriem Labs</div>
-      <h3>Artist for Encore!</h3>
-      <p>Created concept sketches for various characters in the video game Encore! along with rendering backgrounds.</p>
-      <div class="project-stack">
-        <span class="stack-chip">Procreate</span>
-        <span class="stack-chip">Photoshop</span>
-        <span class="stack-chip">Illustrator</span>
-      </div>
-    </a>
-
-    <a class="project-card" href="#" data-category="graphicdesign">
-      <span class="project-category-badge">Graphic Design</span>
-      <div class="project-meta">Digital Artist · Amoriem Labs</div>
-      <h3>Artist for Boola Dash</h3>
-      <p>Created concept sketches and final assets for a Yale commissioned web game.</p>
-      <div class="project-stack">
-        <span class="stack-chip">Procreate</span>
-        <span class="stack-chip">Photoshop</span>
-        <span class="stack-chip">Unity</span>
-      </div>
-    </a>
-
-    <a class="project-card" href="#" data-category="graphicdesign">
-      <span class="project-category-badge">Graphic Design</span>
-      <div class="project-meta">Digital Artist · Hackathon</div>
-      <h3>Artist for Flower Mama</h3>
-      <p>Created concept sketches and final assets for a Video Game Hackathon.</p>
-      <div class="project-stack">
-        <span class="stack-chip">Procreate</span>
-        <span class="stack-chip">Github</span>
-        <span class="stack-chip">Unity</span>
-      </div>
-    </a>
-
-    <a class="project-card" href="#" data-category="graphicdesign">
-      <span class="project-category-badge">Graphic Design</span>
-      <div class="project-meta">Digital Artist · Amoriem Labs</div>
-      <h3>Lead Artist for 27 Photos</h3>
-      <p>Led the artist team in an Amoriem Labs' project by managing timelines, assigning art tasks, and reorienting goals based on game scale.</p>
-      <div class="project-stack">
-        <span class="stack-chip">Procreate</span>
-        <span class="stack-chip">Blender</span>
-        <span class="stack-chip">Unity</span>
-      </div>
-    </a>
- 
   </div>
 </section>
  
@@ -611,49 +590,48 @@
   </div>
   <div class="exp-list">
     <div class="exp-item" data-type="work">
-      <div class="exp-meta-row">May 2026 · New Haven, CT</div>
+      <div class="exp-meta-row">May 2026 – August 2026 · Stamford, CT</div>
       <h3>Corporate Communications Intern</h3>
-      <div class="exp-company">Harman Samsung</div>
-      <p></p>
+      <div class="exp-company">HARMAN Samsung</div>
+      <p>Built and implemented a Google Sheets external communications dashboard consolidating data from 8 channels across 2 websites and 6 social media platforms, enabling cross-platform trend visualization and campaign performance analysis across customizable time periods
+<br>Developed and executed an expanded National Intern Day communications campaign, independently creating and editing 10 videos for internal and external audiences across Instagram and LinkedIn, driving a 300% increase in engagement rate compared with the previous year's rollout
+<br>Initiated and facilitated a cross-functional employer-brand strategy discussion with HARMAN's 3 major departments, synthesizing perspectives on the company's public persona and helping establish next steps toward an organization-wide brand refresh</p>
     </div>
     <div class="exp-item" data-type="work">
-      <div class="exp-meta-row">May 2026 · New Haven, CT</div>
+      <div class="exp-meta-row">May 2026 – August 2026 · New Haven, CT</div>
       <h3>Arts Programming, Curation, and Marketing Intern</h3>
       <div class="exp-company">Shoreline Arts Alliance</div>
-      <p></p>
+      <p>Built an automated submission management system using JavaScript and Google Sheets to streamline a multi-stage art competition. Reduced a process that required up to 7 days of manual work while supporting 900+ submissions at scale.</p>
     </div>
     <div class="exp-item" data-type="work">
-      <div class="exp-meta-row">August 2025 – May 2026 · New Haven, CT</div>
+      <div class="exp-meta-row">August 2025 – Present · New Haven, CT</div>
       <h3>Social Media Intern</h3>
-      <div class="exp-company">Beinecke Library</div>
+      <div class="exp-company">Yale Beinecke Library</div>
       <p>Curate and manage 10+ weekly posts for library's social media platforms like Instagram and Facebook with 33,000+ followers, increasing engagement rate by 25% through strategic storytelling aligned with institutional communication goals
-<br> Conducted in-depth research on 10+ Yale archives and manuscripts containing millions of historical documents, informing and contextualizing digital storytelling initiatives that reached 100,000+ impressions and increased following by 100+ followers</p>
+<br>Conducted in-depth research on 20+ Yale archives and manuscripts containing millions of historical documents, informing and contextualizing digital storytelling initiatives that reached 100,000+ impressions and increased following by 100+ followers</p>
     </div>
     <div class="exp-item" data-type="leadership">
       <div class="exp-meta-row">August 2024 – Present · New Haven, CT</div>
-      <h3>Marketing Manager and Artist/Programmer</h3>
+      <h3>President</h3>
       <div class="exp-company">Amoriem Labs: Yale Game Developers</div>
       <p>Manage content for club's Instagram and LinkedIn accounts (500+ combined followers) using Canva and Adobe Creative Cloud, increasing weekly engagement and community management by 45%, growing follower base by 100+ members, and gaining 5+ million views in one semester
-<br> Collaborate with an 8-25 member development team to conceptualize and finalize art and programming assets for 3 game development projects, publishing 3 games and 1 on Steam (Encore!)
-</p>
+<br>Collaborate with an 8-25 member development team to conceptualize and finalize art and programming assets for 3 game development projects, publishing 3 games and 1 on Steam (Encore!)</p>
     </div>
     <div class="exp-item" data-type="work">
       <div class="exp-meta-row">June 2024 - August 2025 · Remote</div>
-      <h3>Technical Intern</h3>
+      <h3>Software Engineering Intern</h3>
       <div class="exp-company">ElevatEd School</div>
       <p>Developed and deployed predictive analytics system forecasting daily workload for 50+ employees with 85% accuracy, improving resource allocation efficiency by 40% and reducing overtime costs by $5,000 annually
 <br>Designed and implemented 8 Retool dashboards tracking performance metrics for 25+ employees and 5 managers, processing 10,000+ data points monthly and reducing reporting time from 4 hours to 30 minutes
 <br>Built full-stack cross-platform application integrating Airtable, Cognito Forms, and Pabbly Automations for 100+ competition participants, automating 60% of data transfer processes and eliminating 15 hours of weekly manual work
-<br>Engineered JavaScript automations generating annual performance reports for 30+ employees, reducing manual creation time by 50% (from 4 to 2 hours per report) and standardizing evaluation metrics across departments
-</p>
+<br>Engineered JavaScript automations generating annual performance reports for 30+ employees, reducing manual creation time by 50% (from 4 to 2 hours per report) and standardizing evaluation metrics across departments</p>
     </div>
     <div class="exp-item" data-type="work">
       <div class="exp-meta-row">April 2025 - June 2025 · Remote</div>
       <h3>Marketing Analysis Extern</h3>
       <div class="exp-company">Extern, Beats by Dre</div>
       <p>Conducted 45+ in-store customer interviews across 3 retail locations and 20 hours of observational research, analyzing shopper behavior across 5 marketing funnel stages to generate 12 actionable insights for brand positioning strategy
-<br>Synthesized qualitative data from 50+ customer interactions using empathy mapping and thematic analysis, creating 3 detailed customer journey maps and 2 insight boards that informed product display recommendations for 15+ retail partners
-</p>
+<br>Synthesized qualitative data from 50+ customer interactions using empathy mapping and thematic analysis, creating 3 detailed customer journey maps and 2 insight boards that informed product display recommendations for 15+ retail partners</p>
     </div>
     <div class="exp-item" data-type="leadership">
       <div class="exp-meta-row">August 2024 – December 2025 · New Haven, CT</div>
@@ -666,16 +644,14 @@
       <h3>Technical Extern</h3>
       <div class="exp-company">Tunefoolery Music</div>
       <p>Redesigned company website with secure employee login portal serving 25+ staff members, centralizing access to 500+ performance media files and 12-month schedule, saving 30+ hours monthly in individual employee communications
-<br>Automated Schedule-to-Payroll system utilizing Google Suite processing 40+ monthly entries, reducing time spent logging payroll by 75% (from 4 hours to 1 hour per month) and eliminating data entry errors
-</p>
+<br>Automated Schedule-to-Payroll system utilizing Google Suite processing 40+ monthly entries, reducing time spent logging payroll by 75% (from 4 hours to 1 hour per month) and eliminating data entry errors</p>
     </div>
     <div class="exp-item" data-type="leadership">
       <div class="exp-meta-row">August 2024 – May 2025 · Yale University</div>
       <h3>Turing Fellowship Head and Member</h3>
       <div class="exp-company">Yale AI Policy Initiative</div>
       <p>Ran a cohort of students to teach topics in AI safety, regulation, and policy.
-<br>Developed curriculum, organized meeting days, and organized socials for participants to collaborate and discuss with others.
-</p>
+<br>Developed curriculum, organized meeting days, and organized socials for participants to collaborate and discuss with others.</p>
     </div>
     <div class="exp-item" data-type="work">
       <div class="exp-meta-row">2023 · Remote</div>
@@ -703,7 +679,6 @@
 </footer>
  
 <script>
-  /* ── EXPERIENCE FILTER ── */
   function filterExp(type, btn) {
     document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
@@ -712,19 +687,37 @@
     });
   }
  
-  /* ── PROJECT FILTER ── */
   document.querySelectorAll('.proj-filter-btn').forEach(btn => {
     btn.addEventListener('click', () => {
       document.querySelectorAll('.proj-filter-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
       const filter = btn.dataset.filter;
-      document.querySelectorAll('.project-card').forEach(card => {
-        if (filter === 'all' || card.dataset.category === filter) {
-          card.classList.remove('hidden');
-        } else {
-          card.classList.add('hidden');
-        }
+
+      const featuredGrid = document.getElementById('featured-grid');
+      const moreLabel = document.getElementById('more-label');
+
+      // Handle featured cards
+      let featuredVisible = 0;
+      document.querySelectorAll('#featured-grid .project-card').forEach(card => {
+        const show = filter === 'all' || card.dataset.category === filter;
+        card.classList.toggle('hidden', !show);
+        if (show) featuredVisible++;
       });
+
+      // Show/hide the featured section label and grid
+      const featuredLabel = document.querySelector('.featured-label');
+      featuredLabel.style.display = featuredVisible > 0 ? '' : 'none';
+      featuredGrid.style.display = featuredVisible > 0 ? '' : 'none';
+
+      // Handle main grid cards
+      let mainVisible = 0;
+      document.querySelectorAll('#main-grid .project-card').forEach(card => {
+        const show = filter === 'all' || card.dataset.category === filter;
+        card.classList.toggle('hidden', !show);
+        if (show) mainVisible++;
+      });
+
+      moreLabel.style.display = mainVisible > 0 ? '' : 'none';
     });
   });
 </script>
